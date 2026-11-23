@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Підсумкова робота · 9 клас · Дані, інформація, безпека</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #0ea5e9;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Top sticky bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-bar {
+      width: 120px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .timer-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 920px;
+      margin: 28px auto 64px;
+      padding: 0 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 12px 30px rgba(30, 27, 75, 0.22);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 720px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .ticket-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .ticket-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .points-badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .subtask {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .subtask:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .subtask h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+
+    .hint {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Inputs & Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    /* Table for classification */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.task-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.task-table th,
+    table.task-table td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.task-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Option cards (radio / checkbox) */
+    .q-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .q-block:last-child { margin-bottom: 0; }
+
+    .q-prompt {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin: 0 0 10px;
+    }
+
+    .bug-quote {
+      background: #fff;
+      border-left: 3px solid var(--warn);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .opt-label:hover {
+      border-color: #c7d2fe;
+      background: #fafaff;
+    }
+
+    .opt-label input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .formula-box {
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      color: #1e1b4b;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .inline-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 320px;
+    }
+
+    .unit-tag {
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .match-row:last-child { border-bottom: none; }
+
+    @media (max-width: 640px) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    .code-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    /* Buttons */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    .alert-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Report View */
+    #report-view { display: none; }
+
+    .report-header-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .report-header-card { grid-template-columns: 1fr; }
+    }
+
+    .grade-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 18px 26px;
+      text-align: center;
+      min-width: 170px;
+    }
+
+    .grade-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+    }
+
+    .grade-value {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .grade-level {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.25);
+      color: #e0f2fe;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .meta-grid strong { color: #fff; display: block; font-size: 14.5px; }
+
+    .ticket-scores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .score-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .score-mini-title {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .score-mini-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .mini-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .notice-box {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .report-table th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12.5px;
+      text-transform: uppercase;
+    }
+
+    .copy-toast {
+      display: none;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .container { margin: 0; max-width: 100%; padding: 0; }
+      .card, .score-mini { box-shadow: none; break-inside: avoid; }
+      .report-header-card {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">9 КЛАС</span>
+        <span>Дані, інформація, безпека</span>
+      </div>
+      <div class="status-group" id="live-status">
+        <div class="progress-wrap">
+          <span id="progress-text">Заповнено: 0%</span>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <div class="timer-pill" id="timer">⏱ 00:00</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TEST VIEW ==================== -->
+    <div id="test-view">
+      <section class="hero">
+        <div class="hero-tag">Підсумкова робота · Дистанційний формат</div>
+        <h1>🕵️‍♂️ Місія «Data Detective»</h1>
+        <p>Ти — стажер(ка) у відділі цифрової безпеки та аналітики даних. Виконай 4 робочі тикети, щоб отримати підсумкову оцінку та сформувати звіт для здачі вчителю.</p>
+        <div class="hero-meta">
+          <span class="hero-chip">📊 Шкала: 12 балів</span>
+          <span class="hero-chip">🧩 4 тикети по 3 бали</span>
+          <span class="hero-chip">🔒 Правильні відповіді не відображаються</span>
+        </div>
+      </section>
+
+      <!-- Student Info -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="ticket-title"><span class="ticket-num">👤</span> Дані учня / учениці</h2>
+          <span class="points-badge">Обов’язково</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="student-name">Прізвище та ім’я *</label>
+            <input type="text" id="student-name" placeholder="Наприклад: Коваленко Максим" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="student-class">Клас *</label>
+            <input type="text" id="student-class" placeholder="Наприклад: 9-А" />
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKET 1 -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="ticket-title"><span class="ticket-num">1</span> Тикет 1. Сортування та дебагінг даних</h2>
+          <span class="points-badge">Макс. 3 бали</span>
+        </div>
+
+        <div class="subtask">
+          <h3>1.1. Класифікація даних (1,5 бала)</h3>
+          <p class="hint">Для кожного прикладу обери <strong>тип даних</strong> та <strong>динамічність</strong>.</p>
+          <div class="table-wrap">
+            <table class="task-table">
+              <thead>
+                <tr>
+                  <th>Приклад даних</th>
+                  <th>Тип даних</th>
+                  <th>Динамічність</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Кількість сторінок у надрукованій книзі</td>
+                  <td>
+                    <select id="q1_1_t" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="discrete">Дискретні</option>
+                      <option value="continuous">Безперервні</option>
+                      <option value="nominal">Номінальні</option>
+                      <option value="ordinal">Порядкові</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="q1_1_d" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="static">Статичні</option>
+                      <option value="dynamic">Динамічні</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2. Поточна температура повітря на метеодатчику (+14,6 °C)</td>
+                  <td>
+                    <select id="q1_2_t" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="discrete">Дискретні</option>
+                      <option value="continuous">Безперервні</option>
+                      <option value="nominal">Номінальні</option>
+                      <option value="ordinal">Порядкові</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="q1_2_d" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="static">Статичні</option>
+                      <option value="dynamic">Динамічні</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3. Кількість глядачів на онлайн-трансляції в реальному часі</td>
+                  <td>
+                    <select id="q1_3_t" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="discrete">Дискретні</option>
+                      <option value="continuous">Безперервні</option>
+                      <option value="nominal">Номінальні</option>
+                      <option value="ordinal">Порядкові</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="q1_3_d" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="static">Статичні</option>
+                      <option value="dynamic">Динамічні</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4. Місто народження в паспорті (Київ, Львів, Одеса)</td>
+                  <td>
+                    <select id="q1_4_t" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="discrete">Дискретні</option>
+                      <option value="continuous">Безперервні</option>
+                      <option value="nominal">Номінальні</option>
+                      <option value="ordinal">Порядкові</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="q1_4_d" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="static">Статичні</option>
+                      <option value="dynamic">Динамічні</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5. Зріст дитини, який вимірюють щороку (154,5 см)</td>
+                  <td>
+                    <select id="q1_5_t" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="discrete">Дискретні</option>
+                      <option value="continuous">Безперервні</option>
+                      <option value="nominal">Номінальні</option>
+                      <option value="ordinal">Порядкові</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="q1_5_d" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="static">Статичні</option>
+                      <option value="dynamic">Динамічні</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>6. Підсумкова оцінка за шкалою A, B, C, D, E у виданому свідоцтві</td>
+                  <td>
+                    <select id="q1_6_t" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="discrete">Дискретні</option>
+                      <option value="continuous">Безперервні</option>
+                      <option value="nominal">Номінальні</option>
+                      <option value="ordinal">Порядкові</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="q1_6_d" data-track="1">
+                      <option value="">— Оберіть —</option>
+                      <option value="static">Статичні</option>
+                      <option value="dynamic">Динамічні</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="subtask">
+          <h3>1.2. Знайди та виправ «баг» у твердженнях (1,5 бала)</h3>
+
+          <div class="q-block">
+            <div class="bug-quote">⚠️ Твердження А: «Дані з датчика температури на метеостанції — це вторинне джерело, а прогноз на сайті AccuWeather — первинне».</div>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="bug1" value="a" data-track-radio="bug1"> Обидва джерела є первинними, бо працюють із погодою.</label>
+              <label class="opt-label"><input type="radio" name="bug1" value="b" data-track-radio="bug1"> Датчик температури — це первинне джерело, а сайт AccuWeather — вторинне.</label>
+              <label class="opt-label"><input type="radio" name="bug1" value="c" data-track-radio="bug1"> Обидва джерела є вторинними, бо дані передаються через інтернет.</label>
+              <label class="opt-label"><input type="radio" name="bug1" value="d" data-track-radio="bug1"> Помилки немає, твердження правильне.</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <div class="bug-quote">⚠️ Твердження Б: «У моделі Big Data 5V властивість Velocity означає достовірність даних, а Veracity — швидкість їхнього надходження».</div>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="bug2" value="a" data-track-radio="bug2"> Velocity — це обсяг, а Veracity — цінність даних.</label>
+              <label class="opt-label"><input type="radio" name="bug2" value="b" data-track-radio="bug2"> Velocity — це різноманітність, а Veracity — швидкість.</label>
+              <label class="opt-label"><input type="radio" name="bug2" value="c" data-track-radio="bug2"> Навпаки: Velocity означає швидкість надходження, а Veracity — достовірність.</label>
+              <label class="opt-label"><input type="radio" name="bug2" value="d" data-track-radio="bug2"> У моделі 5V немає властивості Veracity.</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <div class="bug-quote">⚠️ Твердження В: «Файли форматів JSON та XML у Big Data належать до неструктурованих даних».</div>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="bug3" value="a" data-track-radio="bug3"> JSON та XML належать до повністю структурованих табличних даних.</label>
+              <label class="opt-label"><input type="radio" name="bug3" value="b" data-track-radio="bug3"> JSON та XML належать до напівструктурованих даних.</label>
+              <label class="opt-label"><input type="radio" name="bug3" value="c" data-track-radio="bug3"> JSON та XML не використовуються у Big Data.</label>
+              <label class="opt-label"><input type="radio" name="bug3" value="d" data-track-radio="bug3"> Помилки немає, це справді неструктуровані дані.</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKET 2 -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="ticket-title"><span class="ticket-num">2</span> Тикет 2. Інженерний розрахунок і кодування</h2>
+          <span class="points-badge">Макс. 3 бали</span>
+        </div>
+
+        <div class="subtask">
+          <h3>2.1. Подкаст-студія (1,5 бала)</h3>
+          <p class="hint">Шкільна медіакоманда записує музичну заставку у форматі <strong>стерео (2 канали)</strong> із частотою дискретизації <strong>44,1 кГц</strong> та розрядністю <strong>24 біти</strong>.</p>
+          <div class="formula-box">Формула: Бітрейт = Частота дискретизації × Розрядність × Кількість каналів</div>
+
+          <div class="q-block">
+            <p class="q-prompt">1. Обчисли бітрейт аудіозапису (можна вводити з крапкою або комою):</p>
+            <div class="inline-input-row">
+              <input type="text" id="bit" placeholder="Наприклад: 1411,2" data-track="1" />
+              <span class="unit-tag">кбіт/с</span>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">2. Команді потрібно викласти файл на сайт так, щоб він займав якомога менше місця (стиснення з втратами). Який аудіоформат обрати?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="aud" value="wav" data-track-radio="aud"> WAV</label>
+              <label class="opt-label"><input type="radio" name="aud" value="mp3" data-track-radio="aud"> MP3</label>
+              <label class="opt-label"><input type="radio" name="aud" value="dv" data-track-radio="aud"> DV</label>
+              <label class="opt-label"><input type="radio" name="aud" value="png" data-track-radio="aud"> PNG</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">3. Для обкладинки подкасту потрібен логотип із прозорим фоном і стисненням без втрат. Який формат зображення підходить найкраще?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="img" value="jpeg" data-track-radio="img"> JPEG</label>
+              <label class="opt-label"><input type="radio" name="img" value="png" data-track-radio="img"> PNG</label>
+              <label class="opt-label"><input type="radio" name="img" value="mp4" data-track-radio="img"> MP4</label>
+              <label class="opt-label"><input type="radio" name="img" value="wav" data-track-radio="img"> WAV</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtask">
+          <h3>2.2. Декодер стандартів (1,5 бала)</h3>
+
+          <div class="q-block">
+            <p class="q-prompt">1. У коді книги ISBN <span class="code-pill">978-617-8146-47-4</span> що позначає група цифр <span class="code-pill">617</span>?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="isbn" value="a" data-track-radio="isbn"> Контрольну цифру для сканера.</label>
+              <label class="opt-label"><input type="radio" name="isbn" value="b" data-track-radio="isbn"> Кількість сторінок у книзі.</label>
+              <label class="opt-label"><input type="radio" name="isbn" value="c" data-track-radio="isbn"> Ідентифікатор країни / мовної групи (Україна).</label>
+              <label class="opt-label"><input type="radio" name="isbn" value="d" data-track-radio="isbn"> Рік видання книги.</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">2. Встанови відповідність між кодом (IATA / валюти) та його розшифруванням:</p>
+            <div class="match-row">
+              <div><span class="code-pill">KBP</span></div>
+              <select id="iata1" data-track="1">
+                <option value="">— Оберіть значення —</option>
+                <option value="lhr">Аеропорт Лондон «Хітроу»</option>
+                <option value="kbp">Аеропорт Київ «Бориспіль»</option>
+                <option value="uah">Українська гривня</option>
+                <option value="usd">Долар США</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div><span class="code-pill">UAH</span></div>
+              <select id="iata2" data-track="1">
+                <option value="">— Оберіть значення —</option>
+                <option value="lhr">Аеропорт Лондон «Хітроу»</option>
+                <option value="kbp">Аеропорт Київ «Бориспіль»</option>
+                <option value="uah">Українська гривня</option>
+                <option value="usd">Долар США</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div><span class="code-pill">LHR</span></div>
+              <select id="iata3" data-track="1">
+                <option value="">— Оберіть значення —</option>
+                <option value="lhr">Аеропорт Лондон «Хітроу»</option>
+                <option value="kbp">Аеропорт Київ «Бориспіль»</option>
+                <option value="uah">Українська гривня</option>
+                <option value="usd">Долар США</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">3. Який стандарт кодування тексту дозволяє обробляти символи майже всіх сучасних мов світу (зокрема українську кирилицю)?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="enc" value="ascii" data-track-radio="enc"> ASCII (тільки 0–127)</label>
+              <label class="opt-label"><input type="radio" name="enc" value="unicode" data-track-radio="enc"> Unicode</label>
+              <label class="opt-label"><input type="radio" name="enc" value="rle" data-track-radio="enc"> RLE</label>
+              <label class="opt-label"><input type="radio" name="enc" value="iata" data-track-radio="enc"> IATA</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKET 3 -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="ticket-title"><span class="ticket-num">3</span> Тикет 3. Кібераудит та фактчекінг</h2>
+          <span class="points-badge">Макс. 3 бали</span>
+        </div>
+
+        <div class="subtask">
+          <h3>3.1. Симулятор фактчекінгу: 5 атрибутів якості інформації (1,5 бала)</h3>
+          <p class="hint">Визнач, який саме атрибут якості інформації порушено в кожній ситуації на вебсайті.</p>
+          <div class="q-block">
+            <div class="match-row">
+              <div>1. Стаття має заголовок «Найновіші смартфони цього року», але опублікована у 2018 році.</div>
+              <select id="fc1" data-track="1">
+                <option value="">— Атрибут —</option>
+                <option value="accuracy">Точність</option>
+                <option value="relevance">Доцільність</option>
+                <option value="actuality">Актуальність</option>
+                <option value="conciseness">Стислість</option>
+                <option value="completeness">Повнота</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div>2. У тексті переплутано одиниці вимірювання, є фактичні помилки й немає жодного посилання на джерела.</div>
+              <select id="fc2" data-track="1">
+                <option value="">— Атрибут —</option>
+                <option value="accuracy">Точність</option>
+                <option value="relevance">Доцільність</option>
+                <option value="actuality">Актуальність</option>
+                <option value="conciseness">Стислість</option>
+                <option value="completeness">Повнота</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div>3. У новині про захист Wi-Fi три абзаци присвячено рецепту кави та рекламі кросівок.</div>
+              <select id="fc3" data-track="1">
+                <option value="">— Атрибут —</option>
+                <option value="accuracy">Точність</option>
+                <option value="relevance">Доцільність</option>
+                <option value="actuality">Актуальність</option>
+                <option value="conciseness">Стислість</option>
+                <option value="completeness">Повнота</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div>4. Огляд гаджета показує лише плюси й навмисно приховує всі його недоліки та реальну ціну.</div>
+              <select id="fc4" data-track="1">
+                <option value="">— Атрибут —</option>
+                <option value="accuracy">Точність</option>
+                <option value="relevance">Доцільність</option>
+                <option value="actuality">Актуальність</option>
+                <option value="conciseness">Стислість</option>
+                <option value="completeness">Повнота</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div>5. Замість зрозумілої інструкції з 5 кроків автор написав 12 сторінок суцільного тексту з повторами.</div>
+              <select id="fc5" data-track="1">
+                <option value="">— Атрибут —</option>
+                <option value="accuracy">Точність</option>
+                <option value="relevance">Доцільність</option>
+                <option value="actuality">Актуальність</option>
+                <option value="conciseness">Стислість</option>
+                <option value="completeness">Повнота</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtask">
+          <h3>3.2. Аудит безпеки «Розумного дому» (1,5 бала)</h3>
+
+          <div class="q-block">
+            <p class="q-prompt">1. Обери <strong>РІВНО 2</strong> реальні ризики безпеки для розумної камери (IoT):</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="checkbox" name="iot" value="a" data-track-check="iot"> Заводські слабкі паролі, які користувач не змінив.</label>
+              <label class="opt-label"><input type="checkbox" name="iot" value="b" data-track-check="iot"> Висока роздільна здатність відео 4K UHD.</label>
+              <label class="opt-label"><input type="checkbox" name="iot" value="c" data-track-check="iot"> Відсутність оновлень програмного забезпечення та слабке шифрування.</label>
+              <label class="opt-label"><input type="checkbox" name="iot" value="d" data-track-check="iot"> Використання стандарту кодування тексту Unicode.</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">2. На якій відстані працює технологія безконтактної оплати NFC і яке правило безпеки є ключовим?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="nfc" value="a" data-track-radio="nfc"> До 100 метрів; потрібно постійно тримати NFC увімкненим.</label>
+              <label class="opt-label"><input type="radio" name="nfc" value="b" data-track-radio="nfc"> До 10 см; блокувати екран паролем/біометрією та вимикати NFC після користування.</label>
+              <label class="opt-label"><input type="radio" name="nfc" value="c" data-track-radio="nfc"> До 10 метрів; достатньо змінити шпалери екрана.</label>
+              <label class="opt-label"><input type="radio" name="nfc" value="d" data-track-radio="nfc"> Працює лише через кабель USB.</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">3. У чому полягає принцип роботи <strong>асиметричного шифрування</strong>?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="crypt" value="a" data-track-radio="crypt"> Один і той самий секретний ключ використовується і для шифрування, і для розшифрування.</label>
+              <label class="opt-label"><input type="radio" name="crypt" value="b" data-track-radio="crypt"> Дані стискаються алгоритмом RLE без жодного ключа.</label>
+              <label class="opt-label"><input type="radio" name="crypt" value="c" data-track-radio="crypt"> Використовується пара ключів: відкритий (для шифрування) і приватний (для розшифрування).</label>
+              <label class="opt-label"><input type="radio" name="crypt" value="d" data-track-radio="crypt"> Текст записується на палицю-скиталу вручну.</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKET 4 -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="ticket-title"><span class="ticket-num">4</span> Тикет 4. Стратегія стартапу «Від даних до рішення»</h2>
+          <span class="points-badge">Макс. 3 бали</span>
+        </div>
+
+        <div class="subtask">
+          <h3>4.1. Ланцюжок цінності для шкільного магазину мерчу (1 бал)</h3>
+          <p class="hint">Зістав кожен приклад із відповідним етапом: <em>Сирі дані → Інформація → Знання → Рішення</em>.</p>
+          <div class="q-block">
+            <div class="match-row">
+              <div>1. Хаотичний список із каси: <span class="code-pill">M, чорна, 450, L, біла, 450...</span></div>
+              <select id="ch1" data-track="1">
+                <option value="">— Етап —</option>
+                <option value="raw">Сирі дані</option>
+                <option value="info">Інформація</option>
+                <option value="knowledge">Знання</option>
+                <option value="decision">Рішення</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div>2. Діаграма продажів за місяць: чорні худі розміру M купують у 4 рази частіше за інші.</div>
+              <select id="ch2" data-track="1">
+                <option value="">— Етап —</option>
+                <option value="raw">Сирі дані</option>
+                <option value="info">Інформація</option>
+                <option value="knowledge">Знання</option>
+                <option value="decision">Рішення</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div>3. Розуміння закономірності: старшокласники восени віддають перевагу темному оверсайзу.</div>
+              <select id="ch3" data-track="1">
+                <option value="">— Етап —</option>
+                <option value="raw">Сирі дані</option>
+                <option value="info">Інформація</option>
+                <option value="knowledge">Знання</option>
+                <option value="decision">Рішення</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <div>4. Замовити у постачальника 80% чорних худі перед початком нового семестру.</div>
+              <select id="ch4" data-track="1">
+                <option value="">— Етап —</option>
+                <option value="raw">Сирі дані</option>
+                <option value="info">Інформація</option>
+                <option value="knowledge">Знання</option>
+                <option value="decision">Рішення</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtask">
+          <h3>4.2. Захист даних і сучасні технології (1 бал)</h3>
+
+          <div class="q-block">
+            <p class="q-prompt">1. Який європейський регламент зобов’язує сервіси інформувати користувачів про збір персональних даних і надавати контроль над ними (поряд із Законом України «Про захист персональних даних»)?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="gdpr" value="a" data-track-radio="gdpr"> GDPR (General Data Protection Regulation)</label>
+              <label class="opt-label"><input type="radio" name="gdpr" value="b" data-track-radio="gdpr"> ISBN (International Standard Book Number)</label>
+              <label class="opt-label"><input type="radio" name="gdpr" value="c" data-track-radio="gdpr"> LTE Advanced</label>
+              <label class="opt-label"><input type="radio" name="gdpr" value="d" data-track-radio="gdpr"> JPEG</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">2. Стартап хоче створити децентралізований цифровий реєстр транзакцій, захищений криптографією, де копія є в кожного учасника й дані неможливо підробити. Яку технологію обрати?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="tech" value="sub3d" data-track-radio="tech"> Субтрактивний 3D-друк</label>
+              <label class="opt-label"><input type="radio" name="tech" value="blockchain" data-track-radio="tech"> Блокчейн</label>
+              <label class="opt-label"><input type="radio" name="tech" value="anemometer" data-track-radio="tech"> Анемометр</label>
+              <label class="opt-label"><input type="radio" name="tech" value="telemed" data-track-radio="tech"> Телемедицина</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtask">
+          <h3>4.3. Навчання в цифрову епоху (1 бал)</h3>
+
+          <div class="q-block">
+            <p class="q-prompt">1. Який рядок містить саме <strong>українські</strong> платформи та ініціативи цифрової освіти?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="edu" value="a" data-track-radio="edu"> Khan Academy, Coursera, Duolingo, Labster</label>
+              <label class="opt-label"><input type="radio" name="edu" value="b" data-track-radio="edu"> Всеукраїнська школа онлайн, Prometheus, EdEra, Дія.Цифрова освіта</label>
+              <label class="opt-label"><input type="radio" name="edu" value="c" data-track-radio="edu"> Amazon S3, Hadoop, NoSQL, Neuralink</label>
+              <label class="opt-label"><input type="radio" name="edu" value="d" data-track-radio="edu"> Windows Hello, Apple Face ID, Google Pay</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">2. Як називається виклик цифрової освіти, що полягає в нерівному доступі людей до інтернету та сучасних пристроїв?</p>
+            <div class="options-list">
+              <label class="opt-label"><input type="radio" name="gap" value="a" data-track-radio="gap"> Предиктивна аналітика</label>
+              <label class="opt-label"><input type="radio" name="gap" value="b" data-track-radio="gap"> Адитивний друк</label>
+              <label class="opt-label"><input type="radio" name="gap" value="c" data-track-radio="gap"> Цифровий розрив</label>
+              <label class="opt-label"><input type="radio" name="gap" value="d" data-track-radio="gap"> Артефакт стиснення</label>
+            </div>
+          </div>
+
+          <div class="q-block">
+            <p class="q-prompt">✍️ Авторський підпис для звіту вчителю (обов’язково):</p>
+            <p class="hint" style="margin-bottom:8px;">У 1–2 реченнях напиши, яку одну конкретну звичку цифрової безпеки з цього розділу ти вже застосовуєш або почнеш застосовувати щодня.</p>
+            <textarea id="reflection" placeholder="Наприклад: Я зміню заводський пароль на роутері та вимикатиму NFC на смартфоні після оплати..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="alert-error" id="form-error"></div>
+
+      <div class="actions-bar">
+        <button type="button" class="btn btn-primary" id="submit-btn">✅ Завершити роботу та згенерувати звіт</button>
+      </div>
+    </div>
+
+    <!-- ==================== REPORT VIEW ==================== -->
+    <div id="report-view">
+      <section class="report-header-card">
+        <div>
+          <div class="hero-tag" style="margin-bottom:8px;">Офіційний звіт виконання · 9 клас</div>
+          <h1 style="margin:0 0 6px;font-size:24px;">Підсумкова робота: «Дані, інформація, безпека»</h1>
+          <div class="meta-grid">
+            <div>Учень / учениця <strong id="rep-name">—</strong></div>
+            <div>Клас <strong id="rep-class">—</strong></div>
+            <div>Дата завершення <strong id="rep-date">—</strong></div>
+            <div>Час виконання <strong id="rep-duration">—</strong></div>
+            <div>Код перевірки <strong id="rep-code" style="font-family:monospace;">—</strong></div>
+          </div>
+        </div>
+        <div class="grade-box">
+          <div class="grade-label">Підсумкова оцінка</div>
+          <div class="grade-value"><span id="rep-grade">—</span><span style="font-size:22px;opacity:.7">/12</span></div>
+          <div style="font-size:13px;color:#cbd5e1;margin-bottom:8px;">Балів: <strong id="rep-raw" style="color:#fff;">0.00</strong> / 12.00</div>
+          <div class="grade-level" id="rep-level">—</div>
+        </div>
+      </section>
+
+      <div class="notice-box no-print">
+        🔒 <strong>Звіт сформовано в режимі контролю:</strong> правильні відповіді та підказки приховано. Збережи звіт у PDF або завантаж HTML-файл і прикріпи його в Google Classroom (або надішли вчителю).
+      </div>
+
+      <section class="ticket-scores" id="rep-ticket-cards"></section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="ticket-title"><span class="ticket-num">📄</span> Зафіксовані відповіді учня</h2>
+          <span class="points-badge">Без відображення ключів</span>
+        </div>
+        <div class="table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th style="width:120px;">Завдання</th>
+                <th>Зміст пункту</th>
+                <th>Відповідь учня</th>
+              </tr>
+            </thead>
+            <tbody id="rep-answers-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="ticket-title"><span class="ticket-num">✍️</span> Авторська рефлексія учня</h2>
+          <span class="points-badge">Для перегляду вчителем</span>
+        </div>
+        <p id="rep-reflection" style="margin:0;white-space:pre-wrap;font-size:15px;"></p>
+      </section>
+
+      <div class="actions-bar no-print">
+        <button type="button" class="btn btn-primary" id="btn-print">🖨️ Зберегти як PDF / Друк</button>
+        <button type="button" class="btn btn-secondary" id="btn-download">📥 Завантажити звіт (.html)</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy">📋 Скопіювати текстовий звіт</button>
+      </div>
+      <div class="copy-toast no-print" id="copy-toast">✅ Текстовий звіт скопійовано в буфер обміну!</div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Non-reversible hash for checking answers without storing plain-text keys
+      function fnv1a(str) {
+        let v = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          v ^= str.charCodeAt(i);
+          v = Math.imul(v, 16777619);
+        }
+        return (v >>> 0).toString(16);
+      }
+
+      const KEY_HASHES = {
+        q1_1_t: "57a751bd", q1_1_d: "fef77254",
+        q1_2_t: "69f9abfa", q1_2_d: "55130cd6",
+        q1_3_t: "5e3f710b", q1_3_d: "7285231",
+        q1_4_t: "50af305",  q1_4_d: "25aec715",
+        q1_5_t: "8a5c9b5d", q1_5_d: "f34cdc17",
+        q1_6_t: "a47b9046", q1_6_d: "bc83c237",
+        bug1: "3ed79820", bug2: "9eb22f0a", bug3: "47d4da8e",
+        bit: "4997fc52", aud: "50d9d601", img: "b6d265d5",
+        isbn: "8f068b06", iata1: "63fec2", iata2: "a66571fa", iata3: "da9a12d5", enc: "4fc87296",
+        fc1: "3a2a7259", fc2: "ec7d09a7", fc3: "488ca166", fc4: "bb2cb994", fc5: "8a68682c",
+        iot: "d0202c93", nfc: "d9ef629e", crypt: "f16e1ed4",
+        ch1: "acc62e81", ch2: "165bbe92", ch3: "8dd6c585", ch4: "271fa682",
+        gdpr: "2571c1ad", tech: "b43d9653", edu: "224e5063", gap: "5695dd24"
+      };
+
+      function check(key, val) {
+        if (!val) return false;
+        return fnv1a(key + ":" + val) === KEY_HASHES[key];
+      }
+
+      // Timer
+      const startedAt = Date.now();
+      let finished = false;
+      const timerEl = document.getElementById("timer");
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+      const timerInterval = setInterval(() => {
+        if (!finished) timerEl.textContent = "⏱ " + formatDuration(Date.now() - startedAt);
+      }, 1000);
+
+      // Progress tracker
+      const radioGroups = ["bug1", "bug2", "bug3", "aud", "img", "isbn", "enc", "nfc", "crypt", "gdpr", "tech", "edu", "gap"];
+      function updateProgress() {
+        let filled = 0;
+        const directFields = document.querySelectorAll("[data-track='1']");
+        const total = directFields.length + radioGroups.length + 2; // +1 iot checkboxes, +1 reflection
+        directFields.forEach(el => { if (el.value.trim() !== "") filled++; });
+        radioGroups.forEach(name => { if (document.querySelector('input[name="' + name + '"]:checked')) filled++; });
+        if (document.querySelectorAll('input[name="iot"]:checked').length > 0) filled++;
+        if (document.getElementById("reflection").value.trim().length > 0) filled++;
+
+        const pct = Math.round((filled / total) * 100);
+        document.getElementById("progress-text").textContent = "Заповнено: " + pct + "%";
+        document.getElementById("progress-fill").style.width = pct + "%";
+      }
+
+      document.getElementById("test-view").addEventListener("input", updateProgress);
+      document.getElementById("test-view").addEventListener("change", updateProgress);
+
+      // Helper to read selected label text for the report
+      function getSelectText(id) {
+        const el = document.getElementById(id);
+        if (!el || !el.value) return "— не обрано —";
+        return el.options[el.selectedIndex].textContent.trim();
+      }
+
+      function getRadioInfo(name) {
+        const checked = document.querySelector('input[name="' + name + '"]:checked');
+        if (!checked) return { value: "", label: "— не обрано —" };
+        return { value: checked.value, label: checked.parentElement.textContent.trim() };
+      }
+
+      function getCheckboxInfo(name) {
+        const checked = Array.from(document.querySelectorAll('input[name="' + name + '"]:checked'));
+        if (checked.length === 0) return { value: "", label: "— не обрано —" };
+        const vals = checked.map(c => c.value).sort().join(",");
+        const labels = checked.map(c => c.parentElement.textContent.trim()).join("; ");
+        return { value: vals, label: labels };
+      }
+
+      function normalizeNumber(raw) {
+        const cleaned = raw.trim().replace(/\s+/g, "").replace(",", ".");
+        if (cleaned === "" || isNaN(Number(cleaned))) return "";
+        return String(Number(cleaned));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getLevel(grade) {
+        if (grade >= 10) return "Високий рівень";
+        if (grade >= 7) return "Достатній рівень";
+        if (grade >= 4) return "Середній рівень";
+        return "Початковий рівень";
+      }
+
+      let lastReportData = null;
+
+      document.getElementById("submit-btn").addEventListener("click", function () {
+        const errBox = document.getElementById("form-error");
+        errBox.style.display = "none";
+
+        const name = document.getElementById("student-name").value.trim();
+        const studentClass = document.getElementById("student-class").value.trim();
+        const reflection = document.getElementById("reflection").value.trim();
+
+        if (!name || !studentClass) {
+          errBox.textContent = "Будь ласка, вкажи своє прізвище, ім’я та клас у верхньому блоці.";
+          errBox.style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        if (reflection.length < 10) {
+          errBox.textContent = "Будь ласка, заповни поле «Авторський підпис для звіту вчителю» у Тикеті 4 (щонайменше 1 коротке речення).";
+          errBox.style.display = "block";
+          document.getElementById("reflection").focus();
+          return;
+        }
+
+        // Check if some items are empty and confirm
+        const pctText = document.getElementById("progress-text").textContent;
+        if (!pctText.includes("100%")) {
+          const ok = confirm("Не всі завдання заповнено (" + pctText + "). Завершити роботу й сформувати звіт зараз?");
+          if (!ok) return;
+        }
+
+        finished = true;
+        clearInterval(timerInterval);
+
+        const durationMs = Date.now() - startedAt;
+        const durationStr = formatDuration(durationMs);
+        const nowStr = new Date().toLocaleString("uk-UA", {
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit"
+        });
+
+        // ===== SCORING (Max 12.00) =====
+        // Ticket 1 (3.00)
+        let t1 = 0;
+        const t1Keys = [
+          "q1_1_t", "q1_1_d", "q1_2_t", "q1_2_d", "q1_3_t", "q1_3_d",
+          "q1_4_t", "q1_4_d", "q1_5_t", "q1_5_d", "q1_6_t", "q1_6_d"
+        ];
+        t1Keys.forEach(k => { if (check(k, document.getElementById(k).value)) t1 += 0.125; });
+        const bug1 = getRadioInfo("bug1"); if (check("bug1", bug1.value)) t1 += 0.5;
+        const bug2 = getRadioInfo("bug2"); if (check("bug2", bug2.value)) t1 += 0.5;
+        const bug3 = getRadioInfo("bug3"); if (check("bug3", bug3.value)) t1 += 0.5;
+
+        // Ticket 2 (3.00)
+        let t2 = 0;
+        const bitRaw = document.getElementById("bit").value.trim();
+        const bitNorm = normalizeNumber(bitRaw);
+        if (check("bit", bitNorm)) t2 += 0.5;
+        const aud = getRadioInfo("aud"); if (check("aud", aud.value)) t2 += 0.5;
+        const img = getRadioInfo("img"); if (check("img", img.value)) t2 += 0.5;
+        const isbn = getRadioInfo("isbn"); if (check("isbn", isbn.value)) t2 += 0.5;
+        let iataCorrect = 0;
+        if (check("iata1", document.getElementById("iata1").value)) iataCorrect++;
+        if (check("iata2", document.getElementById("iata2").value)) iataCorrect++;
+        if (check("iata3", document.getElementById("iata3").value)) iataCorrect++;
+        t2 += (iataCorrect / 3) * 0.5;
+        const enc = getRadioInfo("enc"); if (check("enc", enc.value)) t2 += 0.5;
+
+        // Ticket 3 (3.00)
+        let t3 = 0;
+        ["fc1", "fc2", "fc3", "fc4", "fc5"].forEach(k => {
+          if (check(k, document.getElementById(k).value)) t3 += 0.3;
+        });
+        const iot = getCheckboxInfo("iot"); if (check("iot", iot.value)) t3 += 0.5;
+        const nfc = getRadioInfo("nfc"); if (check("nfc", nfc.value)) t3 += 0.5;
+        const crypt = getRadioInfo("crypt"); if (check("crypt", crypt.value)) t3 += 0.5;
+
+        // Ticket 4 (3.00)
+        let t4 = 0;
+        ["ch1", "ch2", "ch3", "ch4"].forEach(k => {
+          if (check(k, document.getElementById(k).value)) t4 += 0.25;
+        });
+        const gdpr = getRadioInfo("gdpr"); if (check("gdpr", gdpr.value)) t4 += 0.5;
+        const tech = getRadioInfo("tech"); if (check("tech", tech.value)) t4 += 0.5;
+        const edu = getRadioInfo("edu"); if (check("edu", edu.value)) t4 += 0.5;
+        const gap = getRadioInfo("gap"); if (check("gap", gap.value)) t4 += 0.5;
+
+        const totalRaw = Math.min(12, +(t1 + t2 + t3 + t4).toFixed(2));
+        const grade = Math.max(1, Math.min(12, Math.round(totalRaw)));
+        const level = getLevel(grade);
+
+        // Verification signature
+        const sigSource = [name, studentClass, totalRaw.toFixed(2), grade, nowStr, durationStr].join("|");
+        const verifyCode = "DD9-" + fnv1a(sigSource).toUpperCase();
+
+        // Recorded student answers (NO correctness indicators, NO answer key!)
+        const rows = [
+          ["Тикет 1.1 (1)", "Кількість сторінок у надрукованій книзі", getSelectText("q1_1_t") + " / " + getSelectText("q1_1_d")],
+          ["Тикет 1.1 (2)", "Поточна температура на метеодатчику", getSelectText("q1_2_t") + " / " + getSelectText("q1_2_d")],
+          ["Тикет 1.1 (3)", "Кількість глядачів онлайн-трансляції", getSelectText("q1_3_t") + " / " + getSelectText("q1_3_d")],
+          ["Тикет 1.1 (4)", "Місто народження в паспорті", getSelectText("q1_4_t") + " / " + getSelectText("q1_4_d")],
+          ["Тикет 1.1 (5)", "Зріст дитини щороку", getSelectText("q1_5_t") + " / " + getSelectText("q1_5_d")],
+          ["Тикет 1.1 (6)", "Оцінка A–E у виданому свідоцтві", getSelectText("q1_6_t") + " / " + getSelectText("q1_6_d")],
+          ["Тикет 1.2 (А)", "Дебагінг: первинні та вторинні джерела", bug1.label],
+          ["Тикет 1.2 (Б)", "Дебагінг: модель 5V (Velocity / Veracity)", bug2.label],
+          ["Тикет 1.2 (В)", "Дебагінг: формати JSON та XML", bug3.label],
+          ["Тикет 2.1 (1)", "Розрахунок бітрейту (кбіт/с)", bitRaw ? bitRaw + " кбіт/с" : "— не введено —"],
+          ["Тикет 2.1 (2)", "Аудіоформат із малим розміром", aud.label],
+          ["Тикет 2.1 (3)", "Формат логотипу з прозорим фоном", img.label],
+          ["Тикет 2.2 (1)", "Значення групи 617 у коді ISBN", isbn.label],
+          ["Тикет 2.2 (2)", "Коди KBP / UAH / LHR", "KBP: " + getSelectText("iata1") + "; UAH: " + getSelectText("iata2") + "; LHR: " + getSelectText("iata3")],
+          ["Тикет 2.2 (3)", "Стандарт кодування символів усіх мов", enc.label],
+          ["Тикет 3.1 (1–5)", "Порушені атрибути якості (1–5)", [
+            "1: " + getSelectText("fc1"),
+            "2: " + getSelectText("fc2"),
+            "3: " + getSelectText("fc3"),
+            "4: " + getSelectText("fc4"),
+            "5: " + getSelectText("fc5")
+          ].join(" | ")],
+          ["Тикет 3.2 (1)", "Ризики безпеки IoT-камери", iot.label],
+          ["Тикет 3.2 (2)", "Відстань і правила безпеки NFC", nfc.label],
+          ["Тикет 3.2 (3)", "Принцип асиметричного шифрування", crypt.label],
+          ["Тикет 4.1 (1–4)", "Ланцюжок цінності (1–4)", [
+            "1: " + getSelectText("ch1"),
+            "2: " + getSelectText("ch2"),
+            "3: " + getSelectText("ch3"),
+            "4: " + getSelectText("ch4")
+          ].join(" | ")],
+          ["Тикет 4.2 (1)", "Регламент захисту персональних даних ЄС", gdpr.label],
+          ["Тикет 4.2 (2)", "Технологія децентралізованого реєстру", tech.label],
+          ["Тикет 4.3 (1)", "Українські освітні платформи", edu.label],
+          ["Тикет 4.3 (2)", "Виклик нерівного доступу до технологій", gap.label]
+        ];
+
+        const tickets = [
+          { title: "Тикет 1 · Сортування та дебагінг", score: +t1.toFixed(2), max: 3 },
+          { title: "Тикет 2 · Розрахунок і кодування", score: +t2.toFixed(2), max: 3 },
+          { title: "Тикет 3 · Кібераудит і фактчекінг", score: +t3.toFixed(2), max: 3 },
+          { title: "Тикет 4 · Стратегія стартапу", score: +t4.toFixed(2), max: 3 }
+        ];
+
+        lastReportData = {
+          name, studentClass, nowStr, durationStr, verifyCode,
+          totalRaw, grade, level, tickets, rows, reflection
+        };
+
+        renderReport(lastReportData);
+      });
+
+      function renderReport(data) {
+        document.getElementById("rep-name").textContent = data.name;
+        document.getElementById("rep-class").textContent = data.studentClass;
+        document.getElementById("rep-date").textContent = data.nowStr;
+        document.getElementById("rep-duration").textContent = data.durationStr;
+        document.getElementById("rep-code").textContent = data.verifyCode;
+        document.getElementById("rep-grade").textContent = data.grade;
+        document.getElementById("rep-raw").textContent = data.totalRaw.toFixed(2);
+        document.getElementById("rep-level").textContent = data.level;
+
+        const cardsWrap = document.getElementById("rep-ticket-cards");
+        cardsWrap.innerHTML = data.tickets.map(t => {
+          const pct = Math.round((t.score / t.max) * 100);
+          return (
+            '<div class="score-mini">' +
+              '<div class="score-mini-title">' + escapeHtml(t.title) + '</div>' +
+              '<div class="score-mini-val">' + t.score.toFixed(2) + ' <span style="font-size:14px;color:#64748b;font-weight:600">/ ' + t.max + '</span></div>' +
+              '<div class="mini-bar"><div class="mini-bar-fill" style="width:' + pct + '%"></div></div>' +
+            '</div>'
+          );
+        }).join("");
+
+        const tbody = document.getElementById("rep-answers-body");
+        tbody.innerHTML = data.rows.map(r => (
+          "<tr>" +
+            "<td><strong>" + escapeHtml(r[0]) + "</strong></td>" +
+            "<td>" + escapeHtml(r[1]) + "</td>" +
+            "<td>" + escapeHtml(r[2]) + "</td>" +
+          "</tr>"
+        )).join("");
+
+        document.getElementById("rep-reflection").textContent = data.reflection;
+
+        // Switch views
+        document.getElementById("test-view").style.display = "none";
+        document.getElementById("live-status").style.display = "none";
+        document.getElementById("report-view").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Print / Save as PDF
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      // Download standalone HTML report
+      document.getElementById("btn-download").addEventListener("click", () => {
+        if (!lastReportData) return;
+        const d = lastReportData;
+        const rowsHtml = d.rows.map(r =>
+          "<tr><td><strong>" + escapeHtml(r[0]) + "</strong></td><td>" + escapeHtml(r[1]) + "</td><td>" + escapeHtml(r[2]) + "</td></tr>"
+        ).join("");
+        const ticketsHtml = d.tickets.map(t =>
+          "<li><strong>" + escapeHtml(t.title) + ":</strong> " + t.score.toFixed(2) + " / " + t.max + " балів</li>"
+        ).join("");
+
+        const docHtml = `<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Звіт — ${escapeHtml(d.name)} (${escapeHtml(d.studentClass)})</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; color: #0f172a; max-width: 860px; margin: 28px auto; padding: 0 18px; line-height: 1.5; }
+  .header { background: #0f172a; color: #fff; padding: 22px 26px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .grade { background: rgba(255,255,255,0.12); padding: 14px 22px; border-radius: 12px; text-align: center; }
+  .grade .num { font-size: 38px; font-weight: 900; }
+  h2 { margin-top: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; }
+  .ref { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 10px; white-space: pre-wrap; }
+  .foot { margin-top: 24px; font-size: 12.5px; color: #64748b; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div style="font-size:12px;text-transform:uppercase;opacity:.8">Підсумкова робота · 9 клас · Дані, інформація, безпека</div>
+      <h1 style="margin:4px 0 8px;font-size:22px;">${escapeHtml(d.name)} (${escapeHtml(d.studentClass)})</h1>
+      <div style="font-size:13.5px;opacity:.9">Дата: ${escapeHtml(d.nowStr)} · Час: ${escapeHtml(d.durationStr)} · Код: <strong>${escapeHtml(d.verifyCode)}</strong></div>
+    </div>
+    <div class="grade">
+      <div style="font-size:12px;text-transform:uppercase;">Оцінка</div>
+      <div class="num">${d.grade}/12</div>
+      <div style="font-size:13px;">${d.totalRaw.toFixed(2)} / 12.00 · ${escapeHtml(d.level)}</div>
+    </div>
+  </div>
+  <h2>Результати за тикетами</h2>
+  <ul>${ticketsHtml}</ul>
+  <h2>Зафіксовані відповіді учня</h2>
+  <table>
+    <thead><tr><th>Завдання</th><th>Зміст</th><th>Відповідь учня</th></tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>
+  <h2>Авторська рефлексія</h2>
+  <div class="ref">${escapeHtml(d.reflection)}</div>
+  <div class="foot">Звіт згенеровано автоматично без відображення правильних відповідей. Код перевірки: ${escapeHtml(d.verifyCode)}</div>
+</body>
+</html>`;
+
+        const safeName = d.name.replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ0-9_-]+/g, "_");
+        const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Zvit_" + safeName + "_9klas.html";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      // Copy plain-text report
+      document.getElementById("btn-copy").addEventListener("click", () => {
+        if (!lastReportData) return;
+        const d = lastReportData;
+        const lines = [
+          "=== ЗВІТ ПІДСУМКОВОЇ РОБОТИ (9 КЛАС) ===",
+          "Розділ: Дані, інформація, безпека",
+          "Учень/учениця: " + d.name,
+          "Клас: " + d.studentClass,
+          "Дата: " + d.nowStr + " | Тривалість: " + d.durationStr,
+          "Код перевірки: " + d.verifyCode,
+          "----------------------------------------",
+          "ПІДСУМКОВА ОЦІНКА: " + d.grade + " / 12 (" + d.totalRaw.toFixed(2) + " балів — " + d.level + ")",
+          ...d.tickets.map(t => "• " + t.title + ": " + t.score.toFixed(2) + " / " + t.max),
+          "----------------------------------------",
+          "ЗАФІКСОВАНІ ВІДПОВІДІ:",
+          ...d.rows.map(r => "[" + r[0] + "] " + r[1] + " -> " + r[2]),
+          "----------------------------------------",
+          "АВТОРСЬКА РЕФЛЕКСІЯ:",
+          d.reflection
+        ];
+        navigator.clipboard.writeText(lines.join("\n")).then(() => {
+          const toast = document.getElementById("copy-toast");
+          toast.style.display = "block";
+          setTimeout(() => { toast.style.display = "none"; }, 3500);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

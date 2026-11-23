@@ -2011,6 +2011,21 @@
     "file": "content/cs-9/rozdil-2-dani-inform-tema-6-navchannia-v-tsyfrovu-epokhu.md"
   },
   {
+    "id": "cs-g9-rozdil-2-pidsumkova-robota",
+    "title": "Підсумкова робота: Дані, інформація, безпека",
+    "subject": "Інформатика",
+    "grade": 9,
+    "section": "Розділ 2. Дані, інформація, безпека",
+    "readingTime": "25 хв",
+    "tags": [
+      "9 клас",
+      "Розділ 2. Дані, інформація, безпека",
+      "Підсумкова робота"
+    ],
+    "summary": "Інтерактивна підсумкова робота з розділу «Дані, інформація, безпека» для 9 класу.",
+    "externalUrl": "./lessons/pidsumkova-robota-9/index.html"
+  },
+  {
     "id": "cs-g9-rozdil-3-uporiadkuva-tema-1-strukturuvannia-informatsiyi",
     "title": "Тема 1. Структурування інформації (с. 58–64)",
     "subject": "Інформатика",
