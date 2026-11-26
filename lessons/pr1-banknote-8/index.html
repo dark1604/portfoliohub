@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота № 1 — Визначення справжності гривневої купюри (8 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html#/hub/8/fin" class="back-link" title="Повернутися до Навчального хабу">← До Навчального хабу (8 клас)</a>
+        <div class="brand">
+          <span class="tilted-badge badge-green">ПР № 1</span>
+          <div class="brand-text">
+            <span class="brand-kicker">Підприємництво і фінансова грамотність · 8 клас · § 3 (с. 37)</span>
+            <strong class="brand-title">Визначення справжності гривневої купюри</strong>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-outline" id="btn-fill-demo">✨ Приклад заповнення</button>
+        <button type="button" class="btn-outline btn-danger-outline" id="btn-reset-all">↺ Очистити</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="work-hero">
+      <div class="work-hero-banner">
+        <span class="work-hero-label">ПРАКТИЧНА РОБОТА № 1</span>
+      </div>
+      <div class="work-hero-body">
+        <h1 class="work-hero-title">Визначення справжності гривневої купюри</h1>
+        <div class="work-meta-grid">
+          <div class="work-meta-item">
+            <strong>Мета:</strong> виявити фальшиві гривневі купюри серед трьох запропонованих купюр одного номіналу (500 грн).
+          </div>
+          <div class="work-meta-item">
+            <strong>Обладнання:</strong> віртуальна лабораторія перевірки банкнот (просвіт, дотик, нахил, лупа), Google Classroom.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="classroom-alert no-print" aria-labelledby="instruction-heading">
+      <div class="alert-badge" aria-hidden="true">!</div>
+      <div class="alert-content">
+        <h2 id="instruction-heading">Як виконати та здати роботу в Google Classroom</h2>
+        <ol class="instruction-steps">
+          <li><strong>Крок 1.</strong> Вкажіть своє <strong>Прізвище, ім’я та клас</strong> у картці учня нижче.</li>
+          <li><strong>Крок 2.</strong> Огляньте по черзі всі <strong>3 купюри номіналом 500 грн</strong> за допомогою інтерактивних інструментів перевірки (водяні знаки, рельєф, захисна стрічка, SPARK, наскрізний елемент, латентне зображення, лупа для мікротексту).</li>
+          <li><strong>Крок 3.</strong> Заповніть таблицю експертизи та винесіть вердикт для кожної купюри: <strong>Справжня</strong> чи <strong>Фальшива</strong>.</li>
+          <li><strong>Крок 4.</strong> Напишіть <strong>висновок</strong> за результатами експертизи та алгоритм дій при виявленні фальшивої купюри.</li>
+          <li><strong>Крок 5.</strong> <strong>Обов’язково зробіть скріншот</strong> готового звіту (або завантажте <strong>PNG-скріншот / PDF-звіт</strong>) та <strong>надішліть вчителю у Google Classroom</strong>!</li>
+        </ol>
+        <div class="progress-tracker">
+          <div class="progress-tracker-head">
+            <span>Прогрес виконання кроків:</span>
+            <strong id="steps-progress-text">0 з 5 кроків виконано</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="steps-progress-fill"></div>
+          </div>
+          <div class="step-pills" id="step-pills">
+            <span class="step-pill" data-step="student">1. Дані учня</span>
+            <span class="step-pill" data-step="inspect">2. Огляд купюр</span>
+            <span class="step-pill" data-step="table">3. Таблиця захисту</span>
+            <span class="step-pill" data-step="verdict">4. Вердикт і висновок</span>
+            <span class="step-pill" data-step="report">5. Звіт / Скріншот</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">1</span>
+        <h2 class="subtopic-title">Дані учня</h2>
+      </div>
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label for="student-name">Прізвище та ім’я учня <span class="req">*</span></label>
+          <input type="text" id="student-name" placeholder="Наприклад: Мельник Артем" autocomplete="name">
+        </div>
+        <div class="field-group">
+          <label for="student-class">Клас <span class="req">*</span></label>
+          <input type="text" id="student-class" placeholder="Наприклад: 8-А">
+        </div>
+      </div>
+    </section>
+
+    <!-- Віртуальна лабораторія огляду 3 купюр -->
+    <section class="card">
+      <div class="card-header-row">
+        <div class="subtopic-chip-row">
+          <span class="tilted-square">2</span>
+          <h2 class="subtopic-title">Віртуальна лабораторія: огляд 3 купюр (Кроки 1–9)</h2>
+        </div>
+        <div class="mode-switch no-print" role="tablist" aria-label="Вибір купюри">
+          <button type="button" class="mode-btn is-active" data-note="0">Купюра № 1 (АБ 4829104)</button>
+          <button type="button" class="mode-btn" data-note="1">Купюра № 2 (ВГ 7153029)</button>
+          <button type="button" class="mode-btn" data-note="2">Купюра № 3 (ЕЖ 9031482)</button>
+        </div>
+      </div>
+
+      <p class="section-hint">
+        Перемикайте інструменти перевірки нижче, щоб дослідити обрану купюру. Уважно читайте результат огляду та фіксуйте його у таблиці експертизи!
+      </p>
+
+      <div class="lab-grid">
+        <!-- Візуалізація купюри -->
+        <div class="banknote-stage" id="banknote-stage">
+          <div class="banknote-card" id="banknote-visual">
+            <div class="bn-top">
+              <span class="bn-country">НАЦІОНАЛЬНИЙ БАНК УКРАЇНИ</span>
+              <span class="bn-serial" id="bn-serial">АБ 4829104</span>
+            </div>
+            <div class="bn-middle">
+              <div class="bn-watermark-zone" id="bn-watermark-zone">
+                <span class="bn-wm-label" id="bn-wm-label">Світле купонне поле</span>
+              </div>
+              <div class="bn-strip" id="bn-strip"></div>
+              <div class="bn-portrait">
+                <div class="bn-nominal-big">500</div>
+                <div class="bn-person">Григорій Сковорода</div>
+                <div class="bn-micro" id="bn-micro">500 ГРН · УКРАЇНА · 500 ГРН</div>
+              </div>
+              <div class="bn-spark-zone" id="bn-spark-zone">
+                <div class="bn-spark-icon" id="bn-spark-icon">✦</div>
+                <span class="bn-spark-text" id="bn-spark-text">SPARK</span>
+              </div>
+            </div>
+            <div class="bn-bottom">
+              <span class="bn-through" id="bn-through">Наскрізний: 500</span>
+              <span class="bn-latent" id="bn-latent">Латентне поле</span>
+              <span class="bn-nominal-small">П’ЯТСОТ ГРИВЕНЬ</span>
+            </div>
+          </div>
+
+          <div class="tool-buttons no-print" id="tool-buttons">
+            <button type="button" class="tool-btn is-active" data-tool="normal">👁️ Звичайний огляд</button>
+            <button type="button" class="tool-btn" data-tool="watermark">💡 Просвіт (Водяний знак)</button>
+            <button type="button" class="tool-btn" data-tool="relief">✋ На дотик (Рельєф)</button>
+            <button type="button" class="tool-btn" data-tool="strip">🧵 Захисна стрічка</button>
+            <button type="button" class="tool-btn" data-tool="spark">🔄 Нахил (SPARK)</button>
+            <button type="button" class="tool-btn" data-tool="through">🔦 Наскрізний елемент</button>
+            <button type="button" class="tool-btn" data-tool="latent">📐 Латентне зображення</button>
+            <button type="button" class="tool-btn" data-tool="micro">🔍 Лупа (Мікротекст)</button>
+          </div>
+
+          <div class="inspection-finding" id="inspection-finding">
+            <strong>Результат огляду:</strong> Оберіть інструмент перевірки вище, щоб дослідити захисний елемент.
+          </div>
+        </div>
+
+        <!-- Чекліст для поточної купюри -->
+        <div class="checklist-panel">
+          <h3 id="current-note-heading">Експертиза: Купюра № 1</h3>
+          <div class="feature-checks" id="feature-checks"></div>
+
+          <div class="verdict-box">
+            <strong>Ваш вердикт для цієї купюри:</strong>
+            <div class="verdict-radios" id="verdict-radios">
+              <label class="verdict-opt">
+                <input type="radio" name="note-verdict" value="genuine">
+                <span>✅ Справжня</span>
+              </label>
+              <label class="verdict-opt">
+                <input type="radio" name="note-verdict" value="fake">
+                <span>❌ Фальшива</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Зведена таблиця експертизи та висновок -->
+    <section class="card">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">3</span>
+        <h2 class="subtopic-title">Зведена таблиця перевірки та висновок (Крок 10)</h2>
+      </div>
+
+      <div class="table-scroll">
+        <table class="summary-table" id="summary-table">
+          <thead>
+            <tr>
+              <th>Елемент захисту</th>
+              <th>Купюра № 1</th>
+              <th>Купюра № 2</th>
+              <th>Купюра № 3</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+          <tfoot>
+            <tr class="verdict-row">
+              <td><strong>Висновок експерта (учня)</strong></td>
+              <td id="sum-v-0">—</td>
+              <td id="sum-v-1">—</td>
+              <td id="sum-v-2">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="check-verdict-row no-print">
+        <button type="button" class="btn-soft" id="btn-check-verdicts">✓ Перевірити мої вердикти</button>
+        <div class="type-feedback" id="verdict-feedback" hidden></div>
+      </div>
+
+      <div class="analysis-block" style="margin-top: 16px;">
+        <div class="step-label">
+          <span class="step-num">10</span>
+          <label for="conclusion-input">Зробіть висновок за результатами роботи (які купюри фальшиві, за якими ознаками це виявлено та що робити з підозрілою купюрою):</label>
+        </div>
+        <textarea id="conclusion-input" rows="3" placeholder="Наприклад: За результатами перевірки виявлено, що справжньою є..., а фальшивими — ... через відсутність... Якщо трапилася підозріла купюра, слід звернутися до відділення банку або НБУ..."></textarea>
+      </div>
+    </section>
+
+    <!-- Готовий звіт та Classroom -->
+    <section class="card report-section" id="report-section">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">4</span>
+        <h2 class="subtopic-title">Готовий звіт та відправка в Google Classroom</h2>
+      </div>
+
+      <div class="export-actions no-print">
+        <button type="button" class="btn-primary" id="btn-generate-report">📋 Оновити та показати звіт</button>
+        <button type="button" class="btn-secondary" id="btn-download-png">🖼️ Завантажити скріншот-звіт (.png)</button>
+        <button type="button" class="btn-secondary" id="btn-print-pdf">📄 Зберегти PDF-звіт (Друк → PDF)</button>
+      </div>
+
+      <div class="classroom-submit-box no-print">
+        <div class="classroom-icon" aria-hidden="true">📸</div>
+        <div>
+          <h3>Обов’язково для здачі роботи вчителю!</h3>
+          <p>
+            <strong>Зробіть скріншот картки звіту нижче</strong> (<code>Win + Shift + S</code> на Windows, <code>Cmd + Shift + 4</code> на Mac або знімок екрана на телефоні) чи натисніть <strong>«Завантажити скріншот-звіт (.png)»</strong> / <strong>«Зберегти PDF-звіт»</strong>.
+          </p>
+          <p>
+            Відкрийте <strong>Google Classroom</strong> → завдання <strong>«Практична робота № 1. Визначення справжності гривневої купюри»</strong> → <strong>«Додати або створити» → «Файл»</strong> → прикріпіть файл і натисніть <strong>«Здати»</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="report-preview" id="report-preview">
+        <div class="report-header">
+          <div>
+            <span class="report-kicker">Практична робота № 1 · 8 клас · Фінансова грамотність</span>
+            <h3>Звіт: Визначення справжності гривневої купюри (500 грн)</h3>
+          </div>
+          <div class="report-student-meta">
+            <div>Учень/учениця: <strong id="rep-student-name">Не вказано</strong></div>
+            <div>Клас: <strong id="rep-student-class">—</strong></div>
+          </div>
+        </div>
+
+        <div class="report-kpi-strip">
+          <div class="rep-kpi"><span>Купюра № 1</span><strong id="rep-n0">—</strong></div>
+          <div class="rep-kpi"><span>Купюра № 2</span><strong id="rep-n1">—</strong></div>
+          <div class="rep-kpi"><span>Купюра № 3</span><strong id="rep-n2">—</strong></div>
+          <div class="rep-kpi"><span>Точність експертизи</span><strong id="rep-score">0 / 3</strong></div>
+        </div>
+
+        <div class="report-text-blocks">
+          <div class="rep-text-item">
+            <strong>Висновок за результатами роботи:</strong>
+            <p id="rep-conclusion">—</p>
+          </div>
+        </div>
+
+        <div class="report-footer">
+          <span>Сформовано в інтерактивному практикумі (за підручником О. Пластун, с. 37)</span>
+          <span id="rep-timestamp"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

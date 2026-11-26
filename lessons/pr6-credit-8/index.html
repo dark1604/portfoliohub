@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота № 6 — Схеми виплат кредиту (8 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html#/hub/8/fin" class="back-link" title="Повернутися до Навчального хабу">← До Навчального хабу (8 клас)</a>
+        <div class="brand">
+          <span class="tilted-badge badge-blue">ПР № 6</span>
+          <div class="brand-text">
+            <span class="brand-kicker">Підприємництво і фінансова грамотність · 8 клас · § 11 (с. 148–153)</span>
+            <strong class="brand-title">Ануїтетна та стандартна (класична) схеми виплат кредиту</strong>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-outline" id="btn-fill-demo">✨ Приклад заповнення</button>
+        <button type="button" class="btn-outline btn-danger-outline" id="btn-reset-all">↺ Очистити</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="work-hero">
+      <div class="work-hero-banner"><span class="work-hero-label">ПРАКТИЧНА РОБОТА № 6</span></div>
+      <div class="work-hero-body">
+        <h1 class="work-hero-title">Складання таблиці щомісячних платежів за ануїтетною та стандартною (класичною) схемами виплат кредиту</h1>
+        <div class="work-meta-grid">
+          <div class="work-meta-item">
+            <strong>Мета:</strong> скласти графіки щомісячних платежів за обома схемами, порівняти загальну переплату та визначити переваги кожної схеми.
+          </div>
+          <div class="work-meta-item">
+            <strong>Дані з підручника:</strong> кредит 200 000 грн, строк 12 місяців (1 лютого — невисокосний рік), ставка 36,5 % річних.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="classroom-alert no-print">
+      <div class="alert-badge" aria-hidden="true">!</div>
+      <div class="alert-content">
+        <h2>Як виконати та здати роботу в Google Classroom</h2>
+        <ol class="instruction-steps">
+          <li><strong>Крок 1.</strong> Вкажіть своє <strong>Прізвище, ім’я та клас</strong>.</li>
+          <li><strong>Крок 2.</strong> У <strong>Частині I</strong> порівняйте кредитні ставки 3 українських банків на 1 рік.</li>
+          <li><strong>Крок 3.</strong> У <strong>Частині II–IV</strong> дослідіть автоматично побудовані графіки виплат для кредиту <strong>200 000 грн під 36,5 % на 12 міс</strong> за <strong>класичною</strong> та <strong>ануїтетною</strong> схемами.</li>
+          <li><strong>Крок 4.</strong> Оберіть, яка схема вигідніша за переплатою, та напишіть <strong>висновок</strong> (Частина V).</li>
+          <li><strong>Крок 5.</strong> <strong>Обов’язково зробіть скріншот</strong> готового звіту (або завантажте <strong>PNG / PDF-звіт</strong>) та <strong>надішліть вчителю у Google Classroom</strong>!</li>
+        </ol>
+        <div class="progress-tracker">
+          <div class="progress-tracker-head">
+            <span>Прогрес виконання кроків:</span>
+            <strong id="steps-progress-text">0 з 5 кроків виконано</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="steps-progress-fill"></div></div>
+          <div class="step-pills" id="step-pills">
+            <span class="step-pill" data-step="student">1. Дані учня</span>
+            <span class="step-pill" data-step="banks">2. Порівняння банків</span>
+            <span class="step-pill" data-step="calc">3. Графік платежів</span>
+            <span class="step-pill" data-step="conclusion">4. Порівняння і висновок</span>
+            <span class="step-pill" data-step="report">5. Звіт / Скріншот</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">1</span><h2 class="subtopic-title">Дані учня</h2></div>
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label for="student-name">Прізвище та ім’я учня <span class="req">*</span></label>
+          <input type="text" id="student-name" placeholder="Наприклад: Савченко Богдан">
+        </div>
+        <div class="field-group">
+          <label for="student-class">Клас <span class="req">*</span></label>
+          <input type="text" id="student-class" placeholder="Наприклад: 8-Б">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">I</span><h2 class="subtopic-title">Порівняння кредитних пропозицій банків на 1 рік</h2></div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Назва банку</th>
+              <th>Реальна річна ставка (%)</th>
+              <th>Схема погашення / Комісії</th>
+            </tr>
+          </thead>
+          <tbody id="banks-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header-row">
+        <div class="subtopic-chip-row"><span class="tilted-square">II</span><h2 class="subtopic-title">Таблиці щомісячних платежів (Класична vs Ануїтетна)</h2></div>
+        <div class="mode-switch no-print">
+          <button type="button" class="mode-btn is-active" data-scheme="classic">Стандартна (класична)</button>
+          <button type="button" class="mode-btn" data-scheme="annuity">Ануїтетна (рівні платежі)</button>
+        </div>
+      </div>
+
+      <div class="params-grid">
+        <div class="field-group">
+          <label for="cr-amount">Сума кредиту (грн):</label>
+          <input type="number" id="cr-amount" value="200000" min="1000" step="1000">
+        </div>
+        <div class="field-group">
+          <label for="cr-rate">Річна ставка (%):</label>
+          <input type="number" id="cr-rate" value="36.5" min="1" max="100" step="0.5">
+        </div>
+        <div class="field-group">
+          <label for="cr-months">Строк (місяців):</label>
+          <input type="number" id="cr-months" value="12" min="3" max="36" step="1">
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin: 16px 0;">
+        <article class="kpi-card">
+          <span class="kpi-label">Класична: Переплата (відсотки)</span>
+          <strong class="kpi-value green" id="kpi-classic-int">0 грн</strong>
+          <span class="kpi-sub" id="kpi-classic-first">1-й платіж: 0 грн</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Ануїтетна: Переплата (відсотки)</span>
+          <strong class="kpi-value blue" id="kpi-annuity-int">0 грн</strong>
+          <span class="kpi-sub" id="kpi-annuity-pay">Щомісяця: 0 грн</span>
+        </article>
+        <article class="kpi-card kpi-highlight">
+          <span class="kpi-label">Економія за класичною схемою</span>
+          <strong class="kpi-value" id="kpi-save">0 грн</strong>
+          <span class="kpi-sub">Менша переплата за весь строк</span>
+        </article>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Місяць</th>
+              <th>Залишок боргу, грн</th>
+              <th>Відсотки за місяць, грн</th>
+              <th>Погашення тіла, грн</th>
+              <th>Разом до сплати, грн</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody"></tbody>
+          <tfoot id="schedule-tfoot"></tfoot>
+        </table>
+      </div>
+
+      <div class="analysis-block" style="margin-top: 18px;">
+        <div class="step-label"><span class="step-num">V</span><label>Яка схема має меншу загальну переплату за кредитом?</label></div>
+        <div class="radio-cards">
+          <label class="radio-card"><input type="radio" name="cheaper-scheme" value="classic"><strong>Стандартна (класична)</strong><span>Тіло боргу зменшується швидше</span></label>
+          <label class="radio-card"><input type="radio" name="cheaper-scheme" value="annuity"><strong>Ануїтетна</strong><span>Рівні щомісячні платежі</span></label>
+        </div>
+        <div class="type-feedback" id="scheme-feedback" hidden></div>
+
+        <div class="step-label" style="margin-top:14px;"><span class="step-num">V</span><label for="conclusion-input">Порівняйте обидві схеми та зробіть висновок:</label></div>
+        <textarea id="conclusion-input" rows="3" placeholder="Наприклад: Стандартна (класична) схема вигідніша за сумою переплати, проте має найбільше фінансове навантаження в перші місяці. Ануїтетна схема зручніша для планування сімейного бюджету завдяки однаковому платежу щомісяця..."></textarea>
+      </div>
+    </section>
+
+    <section class="card report-section" id="report-section">
+      <div class="subtopic-chip-row"><span class="tilted-square">4</span><h2 class="subtopic-title">Готовий звіт та відправка в Google Classroom</h2></div>
+      <div class="export-actions no-print">
+        <button type="button" class="btn-primary" id="btn-generate-report">📋 Оновити та показати звіт</button>
+        <button type="button" class="btn-secondary" id="btn-download-png">🖼️ Завантажити скріншот-звіт (.png)</button>
+        <button type="button" class="btn-secondary" id="btn-print-pdf">📄 Зберегти PDF-звіт (Друк → PDF)</button>
+      </div>
+      <div class="classroom-submit-box no-print">
+        <div class="classroom-icon">📸</div>
+        <div>
+          <h3>Обов’язково для здачі роботи вчителю!</h3>
+          <p><strong>Зробіть скріншот картки звіту нижче</strong> (<code>Win + Shift + S</code> / <code>Cmd + Shift + 4</code>) або завантажте <strong>PNG / PDF-звіт</strong>.</p>
+          <p>Прикріпіть файл у <strong>Google Classroom</strong> → завдання <strong>«Практична робота № 6. Схеми виплат кредиту»</strong> → натисніть <strong>«Здати»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="report-preview" id="report-preview">
+        <div class="report-header">
+          <div>
+            <span class="report-kicker">Практична робота № 6 · 8 клас · Фінансова грамотність</span>
+            <h3>Звіт: Порівняння ануїтетної та класичної схем кредиту</h3>
+          </div>
+          <div class="report-student-meta">
+            <div>Учень/учениця: <strong id="rep-name">Не вказано</strong></div>
+            <div>Клас: <strong id="rep-class">—</strong> · Кредит: <strong id="rep-params">—</strong></div>
+          </div>
+        </div>
+        <div class="report-kpi-strip">
+          <div class="rep-kpi"><span>Переплата (Класична)</span><strong id="rep-cl">—</strong></div>
+          <div class="rep-kpi"><span>Переплата (Ануїтетна)</span><strong id="rep-an">—</strong></div>
+          <div class="rep-kpi"><span>Економія (Класична)</span><strong id="rep-save">—</strong></div>
+          <div class="rep-kpi"><span>Вибір учня</span><strong id="rep-choice">—</strong></div>
+        </div>
+        <div class="report-text-blocks">
+          <div class="rep-text-item"><strong>Висновок за результатами роботи:</strong><p id="rep-conclusion">—</p></div>
+        </div>
+        <div class="report-footer">
+          <span>Сформовано в інтерактивному практикумі (за підручником О. Пластун, с. 148–153)</span>
+          <span id="rep-timestamp"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

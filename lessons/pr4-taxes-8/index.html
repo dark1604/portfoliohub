@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота № 4 — Обчислення суми окремих податків (8 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html#/hub/8/fin" class="back-link" title="Повернутися до Навчального хабу">← До Навчального хабу (8 клас)</a>
+        <div class="brand">
+          <span class="tilted-badge badge-green">ПР № 4</span>
+          <div class="brand-text">
+            <span class="brand-kicker">Підприємництво і фінансова грамотність · 8 клас · § 7 (с. 98)</span>
+            <strong class="brand-title">Обчислення суми окремих податків</strong>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-outline" id="btn-fill-demo">✨ Приклад заповнення</button>
+        <button type="button" class="btn-outline btn-danger-outline" id="btn-reset-all">↺ Очистити</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="work-hero">
+      <div class="work-hero-banner"><span class="work-hero-label">ПРАКТИЧНА РОБОТА № 4</span></div>
+      <div class="work-hero-body">
+        <h1 class="work-hero-title">Обчислення суми окремих податків</h1>
+        <div class="work-meta-grid">
+          <div class="work-meta-item">
+            <strong>Мета:</strong> навчитися обчислювати ПДВ із фіскального чека, ПДФО й військовий збір із заробітної плати та суму податкової знижки на навчання.
+          </div>
+          <div class="work-meta-item">
+            <strong>Обладнання:</strong> Податковий кодекс України (ст. 166, 167, 193–194), інтерактивний тренажер, Google Classroom.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="classroom-alert no-print">
+      <div class="alert-badge" aria-hidden="true">!</div>
+      <div class="alert-content">
+        <h2>Як виконати та здати роботу в Google Classroom</h2>
+        <ol class="instruction-steps">
+          <li><strong>Крок 1.</strong> Вкажіть своє <strong>Прізвище, ім’я та клас</strong>.</li>
+          <li><strong>Крок 2.</strong> Виконайте <strong>Завдання 1</strong> (обчисліть ПДВ 20 % у фіскальному чеку на 377,96 грн).</li>
+          <li><strong>Крок 3.</strong> Виконайте <strong>Завдання 2</strong> (обчисліть ПДФО 18 %, військовий збір 5 % та чисту зарплату «на руки» із 18 000 грн).</li>
+          <li><strong>Крок 4.</strong> Виконайте <strong>Завдання 3</strong> (обчисліть суму повернення за податковою знижкою на навчання) та напишіть <strong>Висновок</strong>.</li>
+          <li><strong>Крок 5.</strong> Натисніть <strong>«Перевірити розрахунки»</strong>, <strong>обов’язково зробіть скріншот</strong> готового звіту (або завантажте <strong>PNG / PDF-звіт</strong>) та <strong>надішліть вчителю у Google Classroom</strong>!</li>
+        </ol>
+        <div class="progress-tracker">
+          <div class="progress-tracker-head">
+            <span>Прогрес виконання кроків:</span>
+            <strong id="steps-progress-text">0 з 5 кроків виконано</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="steps-progress-fill"></div></div>
+          <div class="step-pills" id="step-pills">
+            <span class="step-pill" data-step="student">1. Дані учня</span>
+            <span class="step-pill" data-step="t1">2. ПДВ у чеку</span>
+            <span class="step-pill" data-step="t2">3. Податки із зарплати</span>
+            <span class="step-pill" data-step="t3">4. Податкова знижка і висновок</span>
+            <span class="step-pill" data-step="report">5. Звіт / Скріншот</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">1</span><h2 class="subtopic-title">Дані учня</h2></div>
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label for="student-name">Прізвище та ім’я учня <span class="req">*</span></label>
+          <input type="text" id="student-name" placeholder="Наприклад: Ткаченко Олександр">
+        </div>
+        <div class="field-group">
+          <label for="student-class">Клас <span class="req">*</span></label>
+          <input type="text" id="student-class" placeholder="Наприклад: 8-А">
+        </div>
+      </div>
+    </section>
+
+    <!-- Завдання 1: Чек та ПДВ -->
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">2</span><h2 class="subtopic-title">Завдання 1. Обчислення ПДВ у фіскальному чеку (ст. 193–194 ПКУ)</h2></div>
+      <div class="task1-grid">
+        <div class="receipt-card" aria-label="Фіскальний чек з підручника">
+          <div class="rec-title">ТОВ "Продукти"</div>
+          <div class="rec-meta">ПН: 0123456789 · Чек # 348 · Каса: 2</div>
+          <div class="rec-line"><span>П/Ф ГОМІЛКА КУРЯЧА (3.615 × 74.90)</span><span>270.76 А</span></div>
+          <div class="rec-line"><span>СИР ПЛ GOUDA 40 % (5.000 × 9.50)</span><span>47.50 А</span></div>
+          <div class="rec-line"><span>КЕТЧУП ДО ШАШЛИКУ 400г (3 × 19.90)</span><span>59.70 А</span></div>
+          <div class="rec-sep"></div>
+          <div class="rec-line rec-bold"><span>СУМА</span><span>377.96</span></div>
+          <div class="rec-line rec-highlight"><span>ПДВ 20 %</span><span id="receipt-vat-display">XXX.XX</span></div>
+          <div class="rec-sep"></div>
+          <div class="rec-line"><span>ГОТІВКА</span><span>500.00 ГРН</span></div>
+          <div class="rec-line"><span>РЕШТА</span><span>122.04 ГРН</span></div>
+          <div class="rec-foot">ФІСКАЛЬНИЙ ЧЕК · 20.05.2025</div>
+        </div>
+
+        <div class="task-solve-box">
+          <p class="formula-hint"><strong>Підказка:</strong> Сума в чеку (<code>377,96 грн</code>) уже включає 20 % ПДВ (тобто становить 120 % базової ціни). Щоб виділити суму ПДВ, поділіть загальну суму на <code>6</code> (або помножте на <code>20 / 120</code>).</p>
+          <div class="field-group">
+            <label for="ans-vat">Сума ПДВ 20 %, яку заплатив покупець (грн, округліть до копійок):</label>
+            <input type="number" id="ans-vat" step="0.01" placeholder="Наприклад: 62.99">
+          </div>
+          <div class="check-badge" id="fb-vat" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Завдання 2: Зарплата -->
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">3</span><h2 class="subtopic-title">Завдання 2. Податки із заробітної плати (ст. 167 ПКУ)</h2></div>
+      <p class="section-hint">
+        Працівнику нараховано заробітну плату <strong>18 000 грн</strong>. Обчисліть суму ПДФО (<strong>18 %</strong>), суму військового збору (<strong>5 %</strong> — чинна ставка з 01.12.2024) та суму, яку працівник одержить «на руки».
+      </p>
+      <div class="three-col-inputs">
+        <div class="field-group">
+          <label for="ans-pdfo">ПДФО (18 % від 18 000 грн):</label>
+          <input type="number" id="ans-pdfo" step="0.01" placeholder="грн">
+          <div class="check-badge" id="fb-pdfo" hidden></div>
+        </div>
+        <div class="field-group">
+          <label for="ans-vz">Військовий збір (5 % від 18 000 грн):</label>
+          <input type="number" id="ans-vz" step="0.01" placeholder="грн">
+          <div class="check-badge" id="fb-vz" hidden></div>
+        </div>
+        <div class="field-group">
+          <label for="ans-net">Зарплата «на руки» (18 000 − ПДФО − ВЗ):</label>
+          <input type="number" id="ans-net" step="0.01" placeholder="грн">
+          <div class="check-badge" id="fb-net" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Завдання 3: Податкова знижка -->
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">4</span><h2 class="subtopic-title">Завдання 3. Податкова знижка на навчання (ст. 166 ПКУ) та висновок</h2></div>
+      <p class="section-hint">
+        Оксана навчається в університеті на другому курсі. Оплата за один рік навчання становить <strong>40 000 грн</strong>. Тато Оксани оплатив навчання доньки. За рік він одержав дохід <strong>260 000 грн</strong>, з якого сплатив <strong>46 800 грн</strong> як ПДФО (18 %). Визначте, яку суму має право повернути тато Оксани.
+      </p>
+      <p class="formula-hint"><strong>Підказка:</strong> Податкова знижка повертає сплачений ПДФО (18 %) із суми витрат на навчання: <code>40 000 × 18 %</code> (або <code>46 800 − (260 000 − 40 000) × 18 %</code>).</p>
+
+      <div class="field-group" style="max-width: 340px;">
+        <label for="ans-refund">Сума, яку має право повернути тато Оксани (грн):</label>
+        <input type="number" id="ans-refund" step="0.01" placeholder="грн">
+        <div class="check-badge" id="fb-refund" hidden></div>
+      </div>
+
+      <div class="check-bar no-print">
+        <button type="button" class="btn-soft" id="btn-check-all">✓ Перевірити всі розрахунки</button>
+        <strong id="score-summary"></strong>
+      </div>
+
+      <div class="analysis-block" style="margin-top: 16px;">
+        <div class="step-label"><span class="step-num">4</span><label for="conclusion-input">Зробіть висновки за результатами роботи:</label></div>
+        <textarea id="conclusion-input" rows="3" placeholder="Наприклад: Я навчився(-лася) виділяти ПДВ 20 % із чека, розраховувати чисту зарплату після утримання ПДФО (18 %) і військового збору (5 %), а також обчислювати податкову знижку на навчання..."></textarea>
+      </div>
+    </section>
+
+    <section class="card report-section" id="report-section">
+      <div class="subtopic-chip-row"><span class="tilted-square">5</span><h2 class="subtopic-title">Готовий звіт та відправка в Google Classroom</h2></div>
+      <div class="export-actions no-print">
+        <button type="button" class="btn-primary" id="btn-generate-report">📋 Оновити та показати звіт</button>
+        <button type="button" class="btn-secondary" id="btn-download-png">🖼️ Завантажити скріншот-звіт (.png)</button>
+        <button type="button" class="btn-secondary" id="btn-print-pdf">📄 Зберегти PDF-звіт (Друк → PDF)</button>
+      </div>
+      <div class="classroom-submit-box no-print">
+        <div class="classroom-icon">📸</div>
+        <div>
+          <h3>Обов’язково для здачі роботи вчителю!</h3>
+          <p><strong>Зробіть скріншот картки звіту нижче</strong> (<code>Win + Shift + S</code> / <code>Cmd + Shift + 4</code>) або завантажте <strong>PNG / PDF-звіт</strong>.</p>
+          <p>Прикріпіть файл у <strong>Google Classroom</strong> → завдання <strong>«Практична робота № 4. Обчислення суми окремих податків»</strong> → натисніть <strong>«Здати»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="report-preview" id="report-preview">
+        <div class="report-header">
+          <div>
+            <span class="report-kicker">Практична робота № 4 · 8 клас · Фінансова грамотність</span>
+            <h3>Звіт: Обчислення суми окремих податків</h3>
+          </div>
+          <div class="report-student-meta">
+            <div>Учень/учениця: <strong id="rep-name">Не вказано</strong></div>
+            <div>Клас: <strong id="rep-class">—</strong> · Правильно: <strong id="rep-score">0 / 5</strong></div>
+          </div>
+        </div>
+        <div class="report-kpi-strip">
+          <div class="rep-kpi"><span>ПДВ у чеку (20%)</span><strong id="rep-vat">—</strong></div>
+          <div class="rep-kpi"><span>ПДФО (18%)</span><strong id="rep-pdfo">—</strong></div>
+          <div class="rep-kpi"><span>Військовий збір (5%)</span><strong id="rep-vz">—</strong></div>
+          <div class="rep-kpi"><span>Зарплата «на руки»</span><strong id="rep-net">—</strong></div>
+          <div class="rep-kpi"><span>Податкова знижка</span><strong id="rep-refund">—</strong></div>
+        </div>
+        <div class="report-text-blocks">
+          <div class="rep-text-item"><strong>Висновок за результатами роботи:</strong><p id="rep-conclusion">—</p></div>
+        </div>
+        <div class="report-footer">
+          <span>Сформовано в інтерактивному практикумі (за підручником О. Пластун, с. 98)</span>
+          <span id="rep-timestamp"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

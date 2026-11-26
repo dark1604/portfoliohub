@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота № 2 — Прогнозування курсу валют (8 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html#/hub/8/fin" class="back-link" title="Повернутися до Навчального хабу">← До Навчального хабу (8 клас)</a>
+        <div class="brand">
+          <span class="tilted-badge badge-green">ПР № 2</span>
+          <div class="brand-text">
+            <span class="brand-kicker">Підприємництво і фінансова грамотність · 8 клас · § 5 (с. 60)</span>
+            <strong class="brand-title">Прогнозування курсу валют</strong>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="https://minfin.com.ua/ua/currency/mb/" target="_blank" rel="noopener noreferrer" class="btn-outline">🌐 Міжбанк (Minfin) ↗</a>
+        <button type="button" class="btn-outline" id="btn-fill-demo">✨ Приклад (14 днів)</button>
+        <button type="button" class="btn-outline btn-danger-outline" id="btn-reset-all">↺ Очистити</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="work-hero">
+      <div class="work-hero-banner"><span class="work-hero-label">ПРАКТИЧНА РОБОТА № 2</span></div>
+      <div class="work-hero-body">
+        <h1 class="work-hero-title">Прогнозування курсу валют</h1>
+        <div class="work-meta-grid">
+          <div class="work-meta-item">
+            <strong>Мета:</strong> навчитися аналізувати курс валют (USD, EUR) за два тижні, будувати графік динаміки та робити обґрунтований прогноз.
+          </div>
+          <div class="work-meta-item">
+            <strong>Обладнання:</strong> комп’ютер з інтернетом (дані міжбанку Minfin), інтерактивна таблиця й графік, Google Classroom.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="classroom-alert no-print">
+      <div class="alert-badge" aria-hidden="true">!</div>
+      <div class="alert-content">
+        <h2>Як виконати та здати роботу в Google Classroom</h2>
+        <ol class="instruction-steps">
+          <li><strong>Крок 1.</strong> Вкажіть своє <strong>Прізвище, ім’я та клас</strong>.</li>
+          <li><strong>Крок 2.</strong> Відкрийте сайт міжбанку (наприклад, <a href="https://minfin.com.ua/ua/currency/mb/" target="_blank" rel="noopener noreferrer">Minfin Міжбанк ↗</a>) та внесіть у таблицю щоденні курси <strong>USD та EUR за 14 днів</strong> (або скористайтеся навчальним прикладом, якщо немає доступу до сайту).</li>
+          <li><strong>Крок 3.</strong> Перегляньте автоматично побудований <strong>графік динаміки</strong> та розраховані показники (мінімум, максимум, середній курс, потенційний прибуток).</li>
+          <li><strong>Крок 4.</strong> Дайте відповіді на аналітичні запитання (кроки 5–9 з підручника): фактори ринку, найкращі дні, прогноз на завтра та висновок.</li>
+          <li><strong>Крок 5.</strong> <strong>Обов’язково зробіть скріншот</strong> готового звіту (або завантажте <strong>PNG-скріншот / PDF-звіт</strong>) та <strong>надішліть вчителю у Google Classroom</strong>!</li>
+        </ol>
+        <div class="progress-tracker">
+          <div class="progress-tracker-head">
+            <span>Прогрес виконання кроків:</span>
+            <strong id="steps-progress-text">0 з 5 кроків виконано</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="steps-progress-fill"></div></div>
+          <div class="step-pills" id="step-pills">
+            <span class="step-pill" data-step="student">1. Дані учня</span>
+            <span class="step-pill" data-step="table">2. Таблиця (≥ 7 днів)</span>
+            <span class="step-pill" data-step="analysis">3. Аналіз (Кроки 5–7)</span>
+            <span class="step-pill" data-step="forecast">4. Прогноз і висновок</span>
+            <span class="step-pill" data-step="report">5. Звіт / Скріншот</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">1</span>
+        <h2 class="subtopic-title">Дані учня</h2>
+      </div>
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label for="student-name">Прізвище та ім’я учня <span class="req">*</span></label>
+          <input type="text" id="student-name" placeholder="Наприклад: Бондаренко Ірина">
+        </div>
+        <div class="field-group">
+          <label for="student-class">Клас <span class="req">*</span></label>
+          <input type="text" id="student-class" placeholder="Наприклад: 8-Б">
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">USD: Найвигідніше купити (MIN продаж)</span>
+        <strong class="kpi-value green" id="kpi-usd-buy">—</strong>
+        <span class="kpi-sub" id="kpi-usd-buy-day">Очікує даних</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">USD: Найвигідніше продати (MAX купівля)</span>
+        <strong class="kpi-value blue" id="kpi-usd-sell">—</strong>
+        <span class="kpi-sub" id="kpi-usd-sell-day">Очікує даних</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">USD: Середній / Коливання</span>
+        <strong class="kpi-value" id="kpi-usd-avg">—</strong>
+        <span class="kpi-sub" id="kpi-usd-spread">Прибуток на 1000 $: —</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">EUR: Середній / Коливання</span>
+        <strong class="kpi-value" id="kpi-eur-avg">—</strong>
+        <span class="kpi-sub" id="kpi-eur-spread">Прибуток на 1000 €: —</span>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">2</span>
+        <h2 class="subtopic-title">Таблиця курсу валют за 14 днів та графік (Кроки 1–4)</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Дата</th>
+              <th>USD Купівля, грн</th>
+              <th>USD Продаж, грн</th>
+              <th>EUR Купівля, грн</th>
+              <th>EUR Продаж, грн</th>
+            </tr>
+          </thead>
+          <tbody id="rates-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-header">
+          <h3>Графік динаміки курсів USD та EUR (Продаж)</h3>
+          <div class="legend">
+            <span class="leg-item"><i style="background:#58AD3A"></i> USD (Долар)</span>
+            <span class="leg-item"><i style="background:#3574B9"></i> EUR (Євро)</span>
+          </div>
+        </div>
+        <div id="svg-chart-wrap" class="svg-chart-wrap">
+          <p class="empty-msg">Введіть дані хоча б за 2 дні, щоб побудувати графік динаміки.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">3</span>
+        <h2 class="subtopic-title">Аналіз ринку та прогноз (Кроки 5–9)</h2>
+      </div>
+
+      <div class="analysis-block">
+        <div class="step-label"><span class="step-num">5</span><label for="q-factors">Як залежить курс валют від попиту та пропозиції? Які фактори впливають на валютний ринок?</label></div>
+        <textarea id="q-factors" rows="2" placeholder="Коли попит на валюту перевищує пропозицію, курс зростає... На курс впливають рішення НБУ, експорт/імпорт, інфляція, новини..."></textarea>
+      </div>
+
+      <div class="analysis-block">
+        <div class="step-label"><span class="step-num">6–7</span><label for="q-profit">У які дні було найвигідніше купити й продати валюту? Чи можна було заробити на купівлі-продажу?</label></div>
+        <textarea id="q-profit" rows="2" placeholder="Наприклад: Найвигідніше було купити USD ... числа за курсом ..., а продати ... числа за ..."></textarea>
+      </div>
+
+      <div class="analysis-block">
+        <div class="step-label"><span class="step-num">8</span><label>Ваш прогноз на завтра: долар і євро подорожчають, подешевшають чи залишаться стабільними?</label></div>
+        <div class="radio-cards">
+          <label class="radio-card"><input type="radio" name="forecast-dir" value="up"><strong>📈 Подорожчають</strong><span>Попит переважає</span></label>
+          <label class="radio-card"><input type="radio" name="forecast-dir" value="stable"><strong>➡️ Залишаться стабільними</strong><span>Баланс на ринку</span></label>
+          <label class="radio-card"><input type="radio" name="forecast-dir" value="down"><strong>📉 Подешевшають</strong><span>Пропозиція переважає</span></label>
+        </div>
+        <textarea id="q-forecast-reason" rows="2" style="margin-top:8px;" placeholder="Обґрунтуйте свій прогноз на основі графіка останніх днів..."></textarea>
+      </div>
+
+      <div class="analysis-block">
+        <div class="step-label"><span class="step-num">9</span><label for="q-conclusion">Висновки за результатами роботи:</label></div>
+        <textarea id="q-conclusion" rows="3" placeholder="Я навчився(-лася) відстежувати динаміку курсів валют на міжбанку, будувати графік та визначати найвигідніші моменти обміну..."></textarea>
+      </div>
+    </section>
+
+    <section class="card report-section" id="report-section">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">4</span>
+        <h2 class="subtopic-title">Готовий звіт та відправка в Google Classroom</h2>
+      </div>
+      <div class="export-actions no-print">
+        <button type="button" class="btn-primary" id="btn-generate-report">📋 Оновити та показати звіт</button>
+        <button type="button" class="btn-secondary" id="btn-download-png">🖼️ Завантажити скріншот-звіт (.png)</button>
+        <button type="button" class="btn-secondary" id="btn-print-pdf">📄 Зберегти PDF-звіт (Друк → PDF)</button>
+      </div>
+      <div class="classroom-submit-box no-print">
+        <div class="classroom-icon">📸</div>
+        <div>
+          <h3>Обов’язково для здачі роботи вчителю!</h3>
+          <p><strong>Зробіть скріншот картки звіту нижче</strong> (<code>Win + Shift + S</code> / <code>Cmd + Shift + 4</code>) або завантажте <strong>PNG / PDF-звіт</strong>.</p>
+          <p>Прикріпіть файл у <strong>Google Classroom</strong> → завдання <strong>«Практична робота № 2. Прогнозування курсу валют»</strong> → натисніть <strong>«Здати»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="report-preview" id="report-preview">
+        <div class="report-header">
+          <div>
+            <span class="report-kicker">Практична робота № 2 · 8 клас · Фінансова грамотність</span>
+            <h3>Звіт: Прогнозування курсу валют (USD / EUR за 14 днів)</h3>
+          </div>
+          <div class="report-student-meta">
+            <div>Учень/учениця: <strong id="rep-name">Не вказано</strong></div>
+            <div>Клас: <strong id="rep-class">—</strong> · Заповнено днів: <strong id="rep-days">0</strong></div>
+          </div>
+        </div>
+        <div class="report-kpi-strip">
+          <div class="rep-kpi"><span>USD Середній</span><strong id="rep-usd-avg">—</strong></div>
+          <div class="rep-kpi"><span>USD MIN / MAX</span><strong id="rep-usd-mm">—</strong></div>
+          <div class="rep-kpi"><span>EUR Середній</span><strong id="rep-eur-avg">—</strong></div>
+          <div class="rep-kpi"><span>Прогноз на завтра</span><strong id="rep-forecast">—</strong></div>
+        </div>
+        <div class="report-text-blocks">
+          <div class="rep-text-item"><strong>Фактори валютного ринку:</strong><p id="rep-factors">—</p></div>
+          <div class="rep-text-item"><strong>Найвигідніші дні та заробіток:</strong><p id="rep-profit">—</p></div>
+          <div class="rep-text-item"><strong>Обґрунтування прогнозу:</strong><p id="rep-reason">—</p></div>
+          <div class="rep-text-item"><strong>Висновок:</strong><p id="rep-conclusion">—</p></div>
+        </div>
+        <div class="report-footer">
+          <span>Сформовано в інтерактивному практикумі (за підручником О. Пластун, с. 60)</span>
+          <span id="rep-timestamp"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

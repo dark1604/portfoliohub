@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота № 7 — Оплата з карткового рахунку та контроль залишку (8 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html#/hub/8/fin" class="back-link" title="Повернутися до Навчального хабу">← До Навчального хабу (8 клас)</a>
+        <div class="brand">
+          <span class="tilted-badge badge-blue">ПР № 7</span>
+          <div class="brand-text">
+            <span class="brand-kicker">Підприємництво і фінансова грамотність · 8 клас · § 12 (с. 165)</span>
+            <strong class="brand-title">Оплата з карткового рахунку та контроль операцій</strong>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-outline" id="btn-fill-demo">✨ Приклад виконання</button>
+        <button type="button" class="btn-outline btn-danger-outline" id="btn-reset-all">↺ Скинути картку</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="work-hero">
+      <div class="work-hero-banner"><span class="work-hero-label">ПРАКТИЧНА РОБОТА № 7</span></div>
+      <div class="work-hero-body">
+        <h1 class="work-hero-title">Оплата з карткового рахунку, здійснення контролю за операціями та залишком коштів на рахунку</h1>
+        <div class="work-meta-grid">
+          <div class="work-meta-item">
+            <strong>Мета:</strong> провести навчальні оплати з карткового рахунку, проконтролювати списання, комісії та кінцевий залишок коштів.
+          </div>
+          <div class="work-meta-item">
+            <strong>Обладнання:</strong> безпечний навчальний симулятор інтернет-банкінгу (без реальних грошей), Google Classroom.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="classroom-alert no-print">
+      <div class="alert-badge" aria-hidden="true">!</div>
+      <div class="alert-content">
+        <h2>Як виконати та здати роботу в Google Classroom</h2>
+        <ol class="instruction-steps">
+          <li><strong>Крок 1.</strong> Вкажіть своє <strong>Прізвище, ім’я та клас</strong>.</li>
+          <li><strong>Крок 2.</strong> Огляньте <strong>початковий залишок</strong> на навчальній картці (2 500,00 грн) та тарифи банківського договору.</li>
+          <li><strong>Крок 3.</strong> Проведіть у симуляторі <strong>3 обов’язкові операції з підручника</strong>: поповнення мобільного на 10 грн, оплату комунальної послуги та переказ 10 грн на іншу картку.</li>
+          <li><strong>Крок 4.</strong> Звірте суми списань і комісій у виписці з договором та напишіть <strong>висновок</strong>.</li>
+          <li><strong>Крок 5.</strong> <strong>Обов’язково зробіть скріншот</strong> готового звіту (або завантажте <strong>PNG / PDF-звіт</strong>) та <strong>надішліть вчителю у Google Classroom</strong>!</li>
+        </ol>
+        <div class="progress-tracker">
+          <div class="progress-tracker-head">
+            <span>Прогрес виконання кроків:</span>
+            <strong id="steps-progress-text">0 з 5 кроків виконано</strong>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="steps-progress-fill"></div></div>
+          <div class="step-pills" id="step-pills">
+            <span class="step-pill" data-step="student">1. Дані учня</span>
+            <span class="step-pill" data-step="op1">2. Мобільний (10 грн)</span>
+            <span class="step-pill" data-step="op2">3. Комунальна послуга</span>
+            <span class="step-pill" data-step="op3">4. Переказ (10 грн)</span>
+            <span class="step-pill" data-step="conclusion">5. Висновок і звіт</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">1</span><h2 class="subtopic-title">Дані учня</h2></div>
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label for="student-name">Прізвище та ім’я учня <span class="req">*</span></label>
+          <input type="text" id="student-name" placeholder="Наприклад: Поліщук Марія">
+        </div>
+        <div class="field-group">
+          <label for="student-class">Клас <span class="req">*</span></label>
+          <input type="text" id="student-class" placeholder="Наприклад: 8-А">
+        </div>
+      </div>
+    </section>
+
+    <!-- Симулятор інтернет-банкінгу -->
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">2</span><h2 class="subtopic-title">Навчальний інтернет-банкінг (Кроки 1–6)</h2></div>
+
+      <div class="banking-grid">
+        <!-- Картка та тарифи -->
+        <div>
+          <div class="bank-card-visual">
+            <div class="bc-top"><span>НАВЧАЛЬНИЙ БАНК</span><span>DEBIT · UAH</span></div>
+            <div class="bc-balance-label">Поточний залишок на рахунку</div>
+            <div class="bc-balance" id="card-balance">2 500,00 грн</div>
+            <div class="bc-number">5168 •••• •••• 8042</div>
+            <div class="bc-bottom">
+              <span id="card-holder">УЧЕНЬ 8 КЛАСУ</span>
+              <span>Стартовий: 2 500,00 грн</span>
+            </div>
+          </div>
+
+          <div class="tariffs-box">
+            <h4>Тарифи за договором обслуговування картки:</h4>
+            <ul>
+              <li>Поповнення мобільного телефону: <strong>0,00 грн</strong> (без комісії)</li>
+              <li>Оплата комунальних послуг: <strong>3,00 грн</strong> (фіксована комісія)</li>
+              <li>Переказ на іншу картку (P2P): <strong>0,5 %, мін. 2,00 грн</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Форми 3 операцій -->
+        <div class="ops-stack no-print">
+          <div class="op-card" id="op-card-mobile">
+            <div class="op-head">
+              <strong>1. Поповнення мобільного телефону (Кроки 2–4)</strong>
+              <span class="op-status" id="st-mobile">Очікує</span>
+            </div>
+            <div class="op-row">
+              <input type="text" id="in-mobile-phone" value="+380 67 123 45 67" aria-label="Номер телефону">
+              <input type="number" id="in-mobile-sum" value="10" min="1" step="1" aria-label="Сума поповнення">
+              <button type="button" class="btn-pay" id="btn-pay-mobile">Сплатити (комісія 0 грн)</button>
+            </div>
+          </div>
+
+          <div class="op-card" id="op-card-util">
+            <div class="op-head">
+              <strong>2. Оплата комунальної послуги (Крок 5)</strong>
+              <span class="op-status" id="st-util">Очікує</span>
+            </div>
+            <div class="op-row">
+              <input type="text" id="in-util-name" value="Електроенергія / Інтернет" aria-label="Назва послуги">
+              <input type="number" id="in-util-sum" value="350" min="1" step="10" aria-label="Сума комунальної послуги">
+              <button type="button" class="btn-pay" id="btn-pay-util">Сплатити (комісія 3 грн)</button>
+            </div>
+          </div>
+
+          <div class="op-card" id="op-card-p2p">
+            <div class="op-head">
+              <strong>3. Переказ на іншу картку (Крок 6)</strong>
+              <span class="op-status" id="st-p2p">Очікує</span>
+            </div>
+            <div class="op-row">
+              <input type="text" id="in-p2p-card" value="4149 •••• •••• 3910 (Однокласник)" aria-label="Картка отримувача">
+              <input type="number" id="in-p2p-sum" value="10" min="1" step="1" aria-label="Сума переказу">
+              <button type="button" class="btn-pay" id="btn-pay-p2p">Переказати (комісія 2 грн)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Виписка, звірка та висновок -->
+    <section class="card">
+      <div class="subtopic-chip-row"><span class="tilted-square">3</span><h2 class="subtopic-title">Банківська виписка, звірка комісій та висновок (Кроки 7–8)</h2></div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Операція</th>
+              <th>Сума платежу</th>
+              <th>Комісія</th>
+              <th>Разом списано</th>
+              <th>Залишок після операції</th>
+            </tr>
+          </thead>
+          <tbody id="tx-tbody">
+            <tr><td colspan="6" style="text-align:center;color:#5A6270;">Операції ще не проведено. Виконайте 3 платежі вище.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="analysis-block" style="margin-top: 16px;">
+        <div class="step-label"><span class="step-num">7</span><label>Чи відповідають списані комісії умовам банківського договору?</label></div>
+        <div class="radio-cards">
+          <label class="radio-card"><input type="radio" name="tariff-match" value="yes"><strong>✅ Так, повністю відповідають</strong><span>0 грн + 3 грн + 2 грн = 5,00 грн</span></label>
+          <label class="radio-card"><input type="radio" name="tariff-match" value="no"><strong>❌ Ні, є розбіжність</strong><span>Списано зайву комісію</span></label>
+        </div>
+
+        <div class="step-label" style="margin-top:14px;"><span class="step-num">8</span><label for="conclusion-input">Зробіть висновок за результатами роботи:</label></div>
+        <textarea id="conclusion-input" rows="3" placeholder="Наприклад: Я навчився(-лася) проводити безготівкові оплати з карткового рахунку, перевіряти комісію перед підтвердженням платежу та контролювати залишок коштів за випискою..."></textarea>
+      </div>
+    </section>
+
+    <section class="card report-section" id="report-section">
+      <div class="subtopic-chip-row"><span class="tilted-square">4</span><h2 class="subtopic-title">Готовий звіт та відправка в Google Classroom</h2></div>
+      <div class="export-actions no-print">
+        <button type="button" class="btn-primary" id="btn-generate-report">📋 Оновити та показати звіт</button>
+        <button type="button" class="btn-secondary" id="btn-download-png">🖼️ Завантажити скріншот-звіт (.png)</button>
+        <button type="button" class="btn-secondary" id="btn-print-pdf">📄 Зберегти PDF-звіт (Друк → PDF)</button>
+      </div>
+      <div class="classroom-submit-box no-print">
+        <div class="classroom-icon">📸</div>
+        <div>
+          <h3>Обов’язково для здачі роботи вчителю!</h3>
+          <p><strong>Зробіть скріншот картки звіту нижче</strong> (<code>Win + Shift + S</code> / <code>Cmd + Shift + 4</code>) або завантажте <strong>PNG / PDF-звіт</strong>.</p>
+          <p>Прикріпіть файл у <strong>Google Classroom</strong> → завдання <strong>«Практична робота № 7. Оплата з карткового рахунку»</strong> → натисніть <strong>«Здати»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="report-preview" id="report-preview">
+        <div class="report-header">
+          <div>
+            <span class="report-kicker">Практична робота № 7 · 8 клас · Фінансова грамотність</span>
+            <h3>Звіт: Контроль карткових операцій та залишку коштів</h3>
+          </div>
+          <div class="report-student-meta">
+            <div>Учень/учениця: <strong id="rep-name">Не вказано</strong></div>
+            <div>Клас: <strong id="rep-class">—</strong> · Операцій: <strong id="rep-ops">0 / 3</strong></div>
+          </div>
+        </div>
+        <div class="report-kpi-strip">
+          <div class="rep-kpi"><span>Початковий баланс</span><strong>2 500,00 грн</strong></div>
+          <div class="rep-kpi"><span>Списано (без комісій)</span><strong id="rep-spent">0,00 грн</strong></div>
+          <div class="rep-kpi"><span>Сплачено комісій</span><strong id="rep-fees">0,00 грн</strong></div>
+          <div class="rep-kpi"><span>Кінцевий залишок</span><strong id="rep-balance">2 500,00 грн</strong></div>
+        </div>
+        <div class="report-text-blocks">
+          <div class="rep-text-item"><strong>Звірка з тарифами договору:</strong><p id="rep-tariff">—</p></div>
+          <div class="rep-text-item"><strong>Висновок за результатами роботи:</strong><p id="rep-conclusion">—</p></div>
+        </div>
+        <div class="report-footer">
+          <span>Сформовано в інтерактивному практикумі (за підручником О. Пластун, с. 165)</span>
+          <span id="rep-timestamp"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
