@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота № 3 — Складання сімейного бюджету (8 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Верхня панель навігації (прихована при друці) -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html#/hub/8/fin" class="back-link" title="Повернутися до Навчального хабу">
+          ← До Навчального хабу (8 клас)
+        </a>
+        <div class="brand">
+          <span class="tilted-badge badge-green">ПР № 3</span>
+          <div class="brand-text">
+            <span class="brand-kicker">Підприємництво і фінансова грамотність · 8 клас · § 6 (с. 80–81)</span>
+            <strong class="brand-title">Складання особистого чи сімейного бюджету</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-outline" id="btn-fill-demo" title="Заповнити реалістичний приклад для ознайомлення">
+          ✨ Приклад заповнення
+        </button>
+        <button type="button" class="btn-outline btn-danger-outline" id="btn-reset-all" title="Очистити всі поля">
+          ↺ Очистити
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Шапка практичної роботи (стиль підручника О. Пластун) -->
+    <section class="work-hero">
+      <div class="work-hero-banner">
+        <span class="work-hero-label">ПРАКТИЧНА РОБОТА № 3</span>
+      </div>
+      <div class="work-hero-body">
+        <h1 class="work-hero-title">Складання особистого чи сімейного бюджету</h1>
+        <div class="work-meta-grid">
+          <div class="work-meta-item">
+            <strong>Мета:</strong> навчитися планувати щомісячний сімейний або особистий бюджет, балансувати доходи та витрати, визначати резерви для заощаджень.
+          </div>
+          <div class="work-meta-item">
+            <strong>Обладнання:</strong> комп’ютер / смартфон, інтерактивний веб-симулятор бюджету (замість Microsoft Excel), Google Classroom для здачі звіту.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Важлива інструкція про порядок виконання та здачу в Classroom -->
+    <section class="classroom-alert no-print" aria-labelledby="instruction-heading">
+      <div class="alert-badge" aria-hidden="true">!</div>
+      <div class="alert-content">
+        <h2 id="instruction-heading">Як виконати та здати роботу в Google Classroom</h2>
+        <ol class="instruction-steps">
+          <li><strong>Крок 1.</strong> Укажіть своє <strong>Прізвище, ім’я та клас</strong> у картці учня нижче.</li>
+          <li><strong>Крок 2.</strong> Оберіть режим (основний — <strong>«I. Сімейний бюджет»</strong>, за бажанням або вказівкою вчителя — «II. Особистий бюджет») і заповніть таблицю доходів та витрат за місяць (суми у гривнях).</li>
+          <li><strong>Крок 3.</strong> Проаналізуйте результати: визначте тип бюджету (профіцитний, збалансований чи дефіцитний), вкажіть способи зменшення витрат, суму заощаджень та напишіть висновок.</li>
+          <li><strong>Крок 4.</strong> Натисніть <strong>«Сформувати звіт»</strong> — перевірте підсумкову картку звіту.</li>
+          <li><strong>Крок 5.</strong> <strong>Обов’язково зробіть скріншот</strong> готового звіту (або завантажте <strong>PNG-скріншот / PDF-звіт</strong> кнопками внизу) та <strong>надішліть його вчителю у Google Classroom</strong> у відповідному завданні!</li>
+        </ol>
+
+        <div class="progress-tracker" aria-label="Прогрес виконання практичної роботи">
+          <div class="progress-tracker-head">
+            <span>Прогрес виконання кроків:</span>
+            <strong id="steps-progress-text">0 з 5 кроків виконано</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="steps-progress-fill"></div>
+          </div>
+          <div class="step-pills" id="step-pills">
+            <span class="step-pill" data-step="student">1. Дані учня</span>
+            <span class="step-pill" data-step="income">2. Доходи</span>
+            <span class="step-pill" data-step="expense">3. Витрати</span>
+            <span class="step-pill" data-step="analysis">4. Аналіз і висновок</span>
+            <span class="step-pill" data-step="report">5. Звіт / Скріншот</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Картка учня та перемикач режиму (Частина I / Частина II) -->
+    <section class="card student-card">
+      <div class="card-header-row">
+        <div class="subtopic-chip-row">
+          <span class="tilted-square">1</span>
+          <h2 class="subtopic-title">Дані учня та вибір типу бюджету</h2>
+        </div>
+        <div class="mode-switch no-print" role="tablist" aria-label="Частина практичної роботи">
+          <button type="button" class="mode-btn is-active" data-mode="family" role="tab" aria-selected="true">
+            I. Сімейний бюджет
+          </button>
+          <button type="button" class="mode-btn" data-mode="personal" role="tab" aria-selected="false">
+            II. Особистий бюджет
+          </button>
+        </div>
+      </div>
+
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label for="student-name">Прізвище та ім’я учня <span class="req">*</span></label>
+          <input type="text" id="student-name" placeholder="Наприклад: Коваленко Максим" autocomplete="name">
+        </div>
+        <div class="field-group">
+          <label for="student-class">Клас <span class="req">*</span></label>
+          <input type="text" id="student-class" placeholder="Наприклад: 8-А">
+        </div>
+        <div class="field-group">
+          <label for="budget-month">Місяць планування</label>
+          <input type="text" id="budget-month" placeholder="Наприклад: Листопад 2026">
+        </div>
+      </div>
+    </section>
+
+    <!-- Панель живих KPI-показників -->
+    <section class="kpi-grid" aria-label="Підсумкові показники бюджету">
+      <article class="kpi-card kpi-income">
+        <span class="kpi-label">Усього доходів</span>
+        <strong class="kpi-value" id="kpi-total-income">0 грн</strong>
+        <span class="kpi-sub" id="kpi-income-count">0 заповнених джерел</span>
+      </article>
+
+      <article class="kpi-card kpi-expense">
+        <span class="kpi-label">Усього витрат</span>
+        <strong class="kpi-value" id="kpi-total-expense">0 грн</strong>
+        <span class="kpi-sub" id="kpi-expense-count">0 заповнених категорій</span>
+      </article>
+
+      <article class="kpi-card kpi-balance" id="kpi-balance-card">
+        <span class="kpi-label">Баланс (Доходи − Витрати)</span>
+        <strong class="kpi-value" id="kpi-balance">0 грн</strong>
+        <span class="kpi-sub" id="kpi-status-badge">Заповніть таблицю</span>
+      </article>
+
+      <article class="kpi-card kpi-savings">
+        <span class="kpi-label">Потенціал заощаджень</span>
+        <strong class="kpi-value" id="kpi-savings-rate">0 %</strong>
+        <span class="kpi-sub">Орієнтир правила 50/30/20: ≥ 20 %</span>
+      </article>
+    </section>
+
+    <!-- Таблиці доходів і витрат (Кроки 1-3 з підручника) -->
+    <section class="card budget-tables-card">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">2</span>
+        <h2 class="subtopic-title" id="table-section-title">Хід роботи: Таблиця сімейного бюджету (Кроки 1–3)</h2>
+      </div>
+      <p class="section-hint">
+        Введіть суми у гривнях за один місяць для відповідних джерел доходів і категорій витрат. Порожні рядки автоматично вважаються рівними 0 грн. За потреби можна додати власний рядок.
+      </p>
+
+      <div class="tables-two-col">
+        <!-- Таблиця Доходів -->
+        <div class="budget-table-wrap income-wrap">
+          <div class="table-banner income-banner">
+            <span>Доходи</span>
+            <strong id="table-income-sum">0 грн</strong>
+          </div>
+          <table class="budget-table" aria-label="Таблиця доходів">
+            <thead>
+              <tr>
+                <th>Джерело</th>
+                <th class="col-amount">Сума, грн</th>
+              </tr>
+            </thead>
+            <tbody id="income-tbody"></tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td><strong>Усього доходів</strong></td>
+                <td class="col-amount"><strong id="income-total-cell">0 грн</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+          <button type="button" class="add-row-btn no-print" id="add-income-row">+ Додати своє джерело доходу</button>
+        </div>
+
+        <!-- Таблиця Витрат -->
+        <div class="budget-table-wrap expense-wrap">
+          <div class="table-banner expense-banner">
+            <span>Витрати</span>
+            <strong id="table-expense-sum">0 грн</strong>
+          </div>
+          <table class="budget-table" aria-label="Таблиця витрат">
+            <thead>
+              <tr>
+                <th>Категорія</th>
+                <th class="col-amount">Сума, грн</th>
+              </tr>
+            </thead>
+            <tbody id="expense-tbody"></tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td><strong>Усього витрат</strong></td>
+                <td class="col-amount"><strong id="expense-total-cell">0 грн</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+          <button type="button" class="add-row-btn no-print" id="add-expense-row">+ Додати свою категорію витрат</button>
+        </div>
+      </div>
+
+      <!-- Візуалізація структури витрат -->
+      <div class="chart-box" id="chart-box">
+        <div class="chart-header">
+          <h3>Візуальний розподіл витрат і балансу</h3>
+          <span class="chart-note">Автоматично оновлюється під час введення даних</span>
+        </div>
+        <div class="chart-content">
+          <div class="chart-bars" id="expense-bars">
+            <p class="empty-chart-msg">Введіть витрати у таблицю, щоб побачити діаграму за категоріями.</p>
+          </div>
+          <div class="rule-503020-box">
+            <h4>Підказка: правило 50 / 30 / 20</h4>
+            <ul>
+              <li><strong>50 %</strong> — обов’язкові потреби (житло, харчування, ліки, базовий транспорт).</li>
+              <li><strong>30 %</strong> — бажання (одяг понад норму, дозвілля, солодощі, хобі).</li>
+              <li><strong>20 %</strong> — заощадження (фінансова подушка безпеки та великі цілі).</li>
+            </ul>
+            <div class="rule-meter">
+              <span>Ваш фактичний залишок на заощадження:</span>
+              <strong id="rule-actual-text">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Аналітичні кроки 4-7 з підручника -->
+    <section class="card analysis-card">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">3</span>
+        <h2 class="subtopic-title">Аналіз бюджету та висновки (Кроки 4–7)</h2>
+      </div>
+
+      <!-- Крок 4 -->
+      <div class="analysis-block">
+        <div class="step-label">
+          <span class="step-num">4</span>
+          <label>Проаналізуйте складену таблицю. Визначте, ваш бюджет є профіцитним, збалансованим чи дефіцитним:</label>
+        </div>
+        <div class="radio-cards" id="budget-type-radios">
+          <label class="radio-card">
+            <input type="radio" name="student-budget-type" value="surplus">
+            <span class="radio-title">Профіцитний</span>
+            <span class="radio-desc">Доходи перевищують витрати</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="student-budget-type" value="balanced">
+            <span class="radio-title">Збалансований</span>
+            <span class="radio-desc">Доходи дорівнюють витратам</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="student-budget-type" value="deficit">
+            <span class="radio-title">Дефіцитний</span>
+            <span class="radio-desc">Витрати перевищують доходи</span>
+          </label>
+        </div>
+        <div class="type-feedback" id="type-feedback" hidden></div>
+      </div>
+
+      <!-- Крок 5 -->
+      <div class="analysis-block">
+        <div class="step-label">
+          <span class="step-num">5</span>
+          <label for="optimization-input">Визначте, за рахунок чого можна зменшити витрати:</label>
+        </div>
+        <div class="quick-chips no-print" id="optimization-chips">
+          <button type="button" class="chip-btn" data-text="Енергозаощадження (економія електроенергії, води та газу)">💡 Енергозаощадження</button>
+          <button type="button" class="chip-btn" data-text="Планування покупок продуктів за списком без імпульсивних витрат">🛒 Покупки за списком</button>
+          <button type="button" class="chip-btn" data-text="Оптимізація тарифу мобільного зв’язку та відмова від зайвих підписок">📱 Оптимізація підписок</button>
+          <button type="button" class="chip-btn" data-text="Частіше користуватися громадським транспортом або ходити пішки">🚌 Оптимізація транспорту</button>
+        </div>
+        <textarea id="optimization-input" rows="3" placeholder="Напишіть, які саме статті витрат і яким чином можна скоротити (наприклад: зменшити комунальні послуги завдяки енергозаощадженню)..."></textarea>
+      </div>
+
+      <!-- Крок 6 -->
+      <div class="analysis-block">
+        <div class="step-label">
+          <span class="step-num">6</span>
+          <label for="savings-amount-input">Визначте суму, яку можете заощадити щомісяця (грн):</label>
+        </div>
+        <div class="savings-row">
+          <div class="savings-input-wrap">
+            <input type="number" id="savings-amount-input" min="0" step="50" placeholder="0">
+            <span class="unit">грн / міс</span>
+          </div>
+          <div class="savings-yearly-preview">
+            За рік (× 12 міс): <strong id="savings-yearly-value">0 грн</strong>
+          </div>
+          <button type="button" class="btn-soft no-print" id="btn-auto-savings">Підставити залишок</button>
+        </div>
+      </div>
+
+      <!-- Крок 7 -->
+      <div class="analysis-block">
+        <div class="step-label">
+          <span class="step-num">7</span>
+          <label for="conclusion-input">Зробіть висновок за результатами роботи:</label>
+        </div>
+        <textarea id="conclusion-input" rows="3" placeholder="Наприклад: Я навчився(-лася) складати сімейний бюджет. Бюджет нашої родини є профіцитним, що дозволяє щомісяця відкладати кошти на фінансову подушку безпеки..."></textarea>
+      </div>
+    </section>
+
+    <!-- Блок формування звіту та інструкції для Google Classroom -->
+    <section class="card report-section" id="report-section">
+      <div class="subtopic-chip-row">
+        <span class="tilted-square">4</span>
+        <h2 class="subtopic-title">Готовий звіт та відправка в Google Classroom</h2>
+      </div>
+
+      <div class="export-actions no-print">
+        <button type="button" class="btn-primary" id="btn-generate-report">
+          📋 Оновити та показати звіт
+        </button>
+        <button type="button" class="btn-secondary" id="btn-download-png">
+          🖼️ Завантажити скріншот-звіт (.png)
+        </button>
+        <button type="button" class="btn-secondary" id="btn-print-pdf">
+          📄 Зберегти PDF-звіт (Друк → PDF)
+        </button>
+      </div>
+
+      <!-- Пам'ятка про скріншот і Google Classroom -->
+      <div class="classroom-submit-box no-print">
+        <div class="classroom-icon" aria-hidden="true">📸</div>
+        <div>
+          <h3>Обов’язково для здачі роботи вчителю!</h3>
+          <p>
+            Щоб отримати оцінку, <strong>зробіть скріншот картки звіту нижче</strong> (клавіші <code>Win + Shift + S</code> на Windows або <code>Cmd + Shift + 4</code> на Mac, або знімок екрана на телефоні) чи натисніть <strong>«Завантажити скріншот-звіт (.png)»</strong> / <strong>«Зберегти PDF-звіт»</strong>.
+          </p>
+          <p>
+            Потім відкрийте <strong>Google Classroom</strong> → завдання <strong>«Практична робота № 3. Складання сімейного бюджету»</strong> → <strong>«Додати або створити» → «Файл»</strong> → прикріпіть скріншот (або PDF) і натисніть <strong>«Здати»</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Картка підсумкового звіту (ідеально скомпонована для скріншота та друку) -->
+      <div class="report-preview" id="report-preview">
+        <div class="report-header">
+          <div>
+            <span class="report-kicker">Практична робота № 3 · 8 клас · Фінансова грамотність</span>
+            <h3 id="rep-title">Звіт: Складання сімейного бюджету</h3>
+          </div>
+          <div class="report-student-meta">
+            <div>Учень/учениця: <strong id="rep-student-name">Не вказано</strong></div>
+            <div>Клас: <strong id="rep-student-class">—</strong> · Період: <strong id="rep-month">—</strong></div>
+          </div>
+        </div>
+
+        <div class="report-kpi-strip">
+          <div class="rep-kpi">
+            <span>Усього доходів</span>
+            <strong id="rep-income">0 грн</strong>
+          </div>
+          <div class="rep-kpi">
+            <span>Усього витрат</span>
+            <strong id="rep-expense">0 грн</strong>
+          </div>
+          <div class="rep-kpi">
+            <span>Баланс</span>
+            <strong id="rep-balance">0 грн</strong>
+          </div>
+          <div class="rep-kpi">
+            <span>Тип бюджету</span>
+            <strong id="rep-type">Не визначено</strong>
+          </div>
+          <div class="rep-kpi">
+            <span>Заощадження</span>
+            <strong id="rep-savings">0 грн/міс</strong>
+          </div>
+        </div>
+
+        <div class="report-tables-grid">
+          <div>
+            <h4>Доходи</h4>
+            <ul class="report-list" id="rep-income-list">
+              <li class="rep-empty">Дані ще не введені</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Витрати</h4>
+            <ul class="report-list" id="rep-expense-list">
+              <li class="rep-empty">Дані ще не введені</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="report-text-blocks">
+          <div class="rep-text-item">
+            <strong>Як зменшити витрати:</strong>
+            <p id="rep-optimization">—</p>
+          </div>
+          <div class="rep-text-item">
+            <strong>Висновок за результатами роботи:</strong>
+            <p id="rep-conclusion">—</p>
+          </div>
+        </div>
+
+        <div class="report-footer">
+          <span>Сформовано в інтерактивному практикумі (за підручником О. Пластун, с. 80–81)</span>
+          <span id="rep-timestamp"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
