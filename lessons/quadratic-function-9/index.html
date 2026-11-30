@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Квадратична функція: побудова та дослідження графіка — Алгебра, 9 клас</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="shortcut icon" href="../../favicon.svg" />
+  <meta name="theme-color" content="#7c3aed" />
+
+  <!-- Синхронізація теми з головним освітнім простором до першого рендеру -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('edu_theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Бібліотеки для прямого завантаження PDF з кирилицею -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Glassmorphic Topbar у стандартизованому стилі сайту -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html#/hub/9/alg" class="back-link" title="Повернутися до Навчального хабу (Алгебра, 9 клас)">
+          <span aria-hidden="true">←</span>
+          <span>До хабу (9 клас)</span>
+        </a>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M4 22 C8 4, 20 4, 24 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="14" cy="8.5" r="2.8" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Квадратична функція</h1>
+            <p class="subtitle">Алгебра · 9 клас · Інтерактивна лабораторія</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-banner" aria-live="polite">
+        <span class="formula-tag">Функція</span>
+        <span id="liveFormula" class="formula-display">y = x<sup>2</sup> − 4x + 3</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Змінити світлу / темну тему" aria-label="Змінити тему">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+        <button id="openPdfBtn" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 2.5h7l3.5 3.5V17a1 1 0 0 1-1 1h-9.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z"/>
+            <path d="M12 2.5V6h3.5M7 10.5h6M7 13.5h4"/>
+          </svg>
+          <span>Пам’ятка PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell no-print">
+    <!-- Controls Strip: Coefficients + Presets -->
+    <section class="controls-bar glass-panel" aria-label="Параметри функції">
+      <div class="sliders-group">
+        <div class="coeff-control">
+          <div class="coeff-head">
+            <label for="sliderA"><span class="coeff-badge badge-a">a</span> Напрям і ширина</label>
+            <input type="number" id="inputA" min="-5" max="5" step="0.5" value="1" />
+          </div>
+          <input type="range" id="sliderA" min="-5" max="5" step="0.5" value="1" />
+        </div>
+
+        <div class="coeff-control">
+          <div class="coeff-head">
+            <label for="sliderB"><span class="coeff-badge badge-b">b</span> Зсув вершини</label>
+            <input type="number" id="inputB" min="-10" max="10" step="0.5" value="-4" />
+          </div>
+          <input type="range" id="sliderB" min="-10" max="10" step="0.5" value="-4" />
+        </div>
+
+        <div class="coeff-control">
+          <div class="coeff-head">
+            <label for="sliderC"><span class="coeff-badge badge-c">c</span> Перетин з Oy</label>
+            <input type="number" id="inputC" min="-10" max="10" step="0.5" value="3" />
+          </div>
+          <input type="range" id="sliderC" min="-10" max="10" step="0.5" value="3" />
+        </div>
+      </div>
+
+      <div class="presets-wrap">
+        <span class="presets-label">Приклади:</span>
+        <div id="presetsContainer" class="presets-list"></div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <main class="workspace">
+      <!-- Left: Animated Coordinate Plane -->
+      <section class="canvas-panel glass-panel">
+        <div class="mode-bar">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" data-mode="build" role="tab" aria-selected="true" type="button">
+              <span class="tab-num">1</span> Побудова (5 кроків)
+            </button>
+            <button class="mode-tab" data-mode="analyze" role="tab" aria-selected="false" type="button">
+              <span class="tab-num">2</span> Дослідження (6 пунктів)
+            </button>
+            <button class="mode-tab" data-mode="explore" role="tab" aria-selected="false" type="button">
+              <span class="tab-num">3</span> Вільний режим
+            </button>
+          </div>
+          <div id="hoverCoords" class="hover-coords">Наведіть на графік</div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="graphCanvas"></canvas>
+
+          <div class="canvas-tools">
+            <button id="zoomInBtn" class="icon-btn" type="button" title="Наблизити">+</button>
+            <button id="zoomOutBtn" class="icon-btn" type="button" title="Віддалити">−</button>
+            <button id="recenterBtn" class="icon-btn" type="button" title="Центрувати графік">⌖</button>
+          </div>
+
+          <div id="stepBanner" class="step-banner">
+            <span id="stepBannerBadge" class="step-pill">Крок 1 з 5</span>
+            <span id="stepBannerTitle">Визначаємо напрям віток параболи</span>
+          </div>
+        </div>
+
+        <!-- Playback Controls (Build / Analyze modes) -->
+        <div id="playbackBar" class="playback-bar">
+          <div class="playback-buttons">
+            <button id="prevStepBtn" class="btn btn-secondary btn-sm" type="button">◀ Назад</button>
+            <button id="playPauseBtn" class="btn btn-primary btn-sm" type="button">▶ Авто-анімація</button>
+            <button id="nextStepBtn" class="btn btn-secondary btn-sm" type="button">Далі ▶</button>
+            <button id="replayStepBtn" class="btn btn-ghost btn-sm" type="button" title="Повторити анімацію кроку">↺ Повторити</button>
+          </div>
+
+          <div id="stepDots" class="step-dots" aria-label="Прогрес кроків"></div>
+
+          <div class="speed-control">
+            <span>Швидкість:</span>
+            <button class="speed-btn" data-speed="0.75" type="button">0.75×</button>
+            <button class="speed-btn active" data-speed="1" type="button">1×</button>
+            <button class="speed-btn" data-speed="1.5" type="button">1.5×</button>
+          </div>
+        </div>
+
+        <!-- Layer Toggles (Explore mode) -->
+        <div id="layersBar" class="layers-bar hidden">
+          <label class="layer-chip"><input type="checkbox" data-layer="vertex" checked /><span>Вершина</span></label>
+          <label class="layer-chip"><input type="checkbox" data-layer="axis" checked /><span>Вісь симетрії</span></label>
+          <label class="layer-chip"><input type="checkbox" data-layer="yIntercept" checked /><span>Перетин Oy</span></label>
+          <label class="layer-chip"><input type="checkbox" data-layer="roots" checked /><span>Нулі (Ox)</span></label>
+          <label class="layer-chip"><input type="checkbox" data-layer="signs" /><span>Знакосталість (+/−)</span></label>
+          <label class="layer-chip"><input type="checkbox" data-layer="monotonicity" /><span>Зростання / Спадання</span></label>
+          <label class="layer-chip"><input type="checkbox" data-layer="grid" checked /><span>Сітка</span></label>
+        </div>
+      </section>
+
+      <!-- Right: Step-by-Step Guide & Mini-Quiz -->
+      <aside class="guide-panel glass-panel">
+        <div class="guide-tabs">
+          <button class="guide-tab active" data-panel="steps" type="button">Пояснення і розрахунки</button>
+          <button class="guide-tab" data-panel="quiz" type="button">Міні-тест (4 питання)</button>
+        </div>
+
+        <div id="stepsContent" class="guide-scroll"></div>
+        <div id="quizContent" class="guide-scroll hidden"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- PDF Cheatsheet Modal Studio -->
+  <div id="pdfModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-shell">
+      <div class="modal-header no-print">
+        <div>
+          <h2 id="pdfModalTitle">Формування PDF-пам’ятки</h2>
+          <p class="modal-subtitle">Готовий конспект формату A4 для друку або збереження</p>
+        </div>
+        <button id="closePdfBtn" class="icon-btn" type="button" aria-label="Закрити">✕</button>
+      </div>
+
+      <div class="modal-toolbar no-print">
+        <div class="pdf-mode-toggle">
+          <button class="pdf-option-btn active" data-pdf-mode="theory" type="button">
+            Тільки пам’ятка (1 стор. A4)
+          </button>
+          <button class="pdf-option-btn" data-pdf-mode="with-example" type="button">
+            Пам’ятка + поточний приклад (2 стор. A4)
+          </button>
+        </div>
+
+        <div class="pdf-export-actions">
+          <button id="printPdfBtn" class="btn btn-secondary" type="button">
+            🖨 Друкувати / Векторний PDF
+          </button>
+          <button id="downloadPdfBtn" class="btn btn-primary" type="button">
+            ⬇ Завантажити .PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-preview-area">
+        <div id="pdfPreviewRoot" class="pdf-preview-root"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
