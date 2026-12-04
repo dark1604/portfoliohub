@@ -2026,6 +2026,25 @@
     "externalUrl": "./lessons/pidsumkova-robota-9/index.html"
   },
   {
+    "id": "cs-g9-rozdil-3-dat-a-scribe",
+    "title": "Бази даних dat.A: Scribe-інструкції до практичних робіт (ПР № 1–5)",
+    "subject": "Інформатика",
+    "grade": 9,
+    "section": "Розділ 3. Упорядкування даних",
+    "pinned": true,
+    "tone": "emerald",
+    "readingTime": "25 хв",
+    "tags": [
+      "9 клас",
+      "Розділ 3. Упорядкування даних",
+      "Бази даних",
+      "dat.A",
+      "Практикум"
+    ],
+    "summary": "Покрокові Scribe-інструкції зі скріншотами та чеклістами для виконання ПР № 1–5 в онлайн-СКБД dat.A (таблиці, форми, запити, SQL, звіти, імпорт/експорт).",
+    "externalUrl": "./lessons/dat-a-scribe-9/index.html"
+  },
+  {
     "id": "cs-g9-rozdil-3-uporiadkuva-tema-1-strukturuvannia-informatsiyi",
     "title": "Тема 1. Структурування інформації (с. 58–64)",
     "subject": "Інформатика",
@@ -2094,23 +2113,6 @@
     ],
     "summary": "Імпорт і експорт дають змогу переносити дані між різними програмами (наприклад, в електронні таблиці для аналізу). Експортувати можна дані з будь-якої т…",
     "file": "content/cs-9/rozdil-3-uporiadkuva-tema-5-import-ta-eksport-danykh.md"
-  },
-  {
-    "id": "cs-g9-rozdil-3-dat-a-scribe",
-    "title": "Бази даних dat.A: Scribe-інструкції до практичних робіт (ПР № 1–5)",
-    "subject": "Інформатика",
-    "grade": 9,
-    "section": "Розділ 3. Упорядкування даних",
-    "readingTime": "25 хв",
-    "tags": [
-      "9 клас",
-      "Розділ 3. Упорядкування даних",
-      "Бази даних",
-      "dat.A",
-      "Практикум"
-    ],
-    "summary": "Покрокові Scribe-інструкції зі скріншотами та чеклістами для виконання ПР № 1–5 в онлайн-СКБД dat.A (таблиці, форми, запити, SQL, звіти, імпорт/експорт).",
-    "externalUrl": "./lessons/dat-a-scribe-9/index.html"
   },
   {
     "id": "cs-g9-rozdil-4-prohramni-p-tema-1-spysky-ta-kortezhi",
