@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алгоритми та лінійні програми у Скретч — 4 клас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Eye Pause Modal (20-20-20) -->
+  <div id="eye-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="eye-title">
+    <div class="modal-card">
+      <div class="modal-emoji">👀</div>
+      <h3 id="eye-title">Хвилинка для очей (правило 20-20-20)</h3>
+      <p>Подивись у вікно або на найдальший предмет у кімнаті на <strong>20 секунд</strong> і покліпай очима!</p>
+      <div class="eye-countdown" id="eye-countdown">20</div>
+      <button class="btn btn-primary" id="btn-close-eye">Готово! Повернутися до уроку</button>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐱</div>
+        <div class="brand-text">
+          <span class="brand-badge">4 КЛАС • SCRATCH 3.0 • С. 60–63</span>
+          <h1>Алгоритми та лінійні програми</h1>
+        </div>
+      </div>
+
+      <nav class="mission-nav" aria-label="Етапи уроку">
+        <button class="nav-pill active" data-target="sec-start">
+          <span class="pill-num">⚡</span>
+          <span class="pill-label">Старт і БЖД</span>
+          <span class="pill-time">5 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-theory">
+          <span class="pill-num">📖</span>
+          <span class="pill-label">Теорія</span>
+          <span class="pill-time">8 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-lab">
+          <span class="pill-num">🎮</span>
+          <span class="pill-label">Міні-Скретч</span>
+          <span class="pill-time">12 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-practice">
+          <span class="pill-num">🐱</span>
+          <span class="pill-label">Практикум</span>
+          <span class="pill-time">10 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-quiz">
+          <span class="pill-num">🏆</span>
+          <span class="pill-label">Фінал і ДЗ</span>
+          <span class="pill-time">5 хв</span>
+        </button>
+      </nav>
+
+      <div class="hud-controls">
+        <button id="timer-btn" class="timer-pill" title="Таймер уроку 40 хв">
+          <span class="timer-dot" id="timer-dot"></span>
+          <span id="timer-display">40:00</span>
+        </button>
+        <div class="xp-pill" title="Твої бали за урок">
+          <span>⭐</span>
+          <span id="xp-value">0</span>
+          <span class="xp-max">/ 250 XP</span>
+        </div>
+        <button id="eye-pause-btn" class="icon-btn" title="Пауза для очей (20 сек)">👀</button>
+        <button id="sound-toggle" class="icon-btn" title="Увімкнути або вимкнути звуки" aria-pressed="true">🔊</button>
+        <button id="projector-toggle" class="teacher-btn" title="Режим дошки (крупний шрифт)" aria-pressed="false">🖥️ Дошка</button>
+      </div>
+    </div>
+    <div class="lesson-progress-track" aria-hidden="true">
+      <div class="lesson-progress-bar" id="lesson-progress-bar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. START & SAFETY (5 MIN) ==================== -->
+    <section id="sec-start" class="module-section active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="tag-row">
+            <span class="tag tag-orange">⏱️ Урок на 40 хвилин</span>
+            <span class="tag tag-blue">📘 Підручник: с. 60–63</span>
+            <span class="tag tag-purple">🐱 Scratch 3.0</span>
+          </div>
+          <h2>Як перетворити ідею на працюючу програму для Рудого Кота?</h2>
+          <p class="hero-desc">
+            Рецепт пирога, інструкція до LEGO та команди для робота — усе це <strong>алгоритми</strong>!
+            Сьогодні ти дізнаєшся про <strong>3 способи подання алгоритмів</strong> і складеш власну
+            <strong>лінійну програму у Scratch</strong>, де кіт рухається, змінює вигляд та вітається!
+          </p>
+
+          <div class="roadmap-grid">
+            <div class="roadmap-item">
+              <span class="rm-time">5 хв</span>
+              <strong>БЖД-допуск</strong>
+              <small>4 правила безпеки</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">8 хв</span>
+              <strong>Теорія</strong>
+              <small>С. 60–63</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">12 хв</span>
+              <strong>Міні-Скретч</strong>
+              <small>Збери скрипт тут</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">10 хв</span>
+              <strong>Scratch.mit.edu</strong>
+              <small>Власний проєкт</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">5 хв</span>
+              <strong>Фінал і ДЗ</strong>
+              <small>Квіз із конфетті</small>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="scrollToSafety()">
+              🛡️ Пройти інструктаж з БЖД
+            </button>
+            <button class="btn btn-ghost" onclick="toggleTimer()">
+              ⏱️ Запустити таймер 40 хв
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="scratch-preview-card">
+            <div class="sp-title">🧩 Приклад лінійного алгоритму</div>
+            <div class="sp-blocks">
+              <div class="sb sb-event">⚑ коли натиснуто зелений прапорець</div>
+              <div class="sb sb-motion">перемістити на <span>100</span> кроків</div>
+              <div class="sb sb-looks">наступний образ</div>
+              <div class="sb sb-looks">говорити <span>Привіт, 4 класе!</span> <span>2</span> сек</div>
+            </div>
+            <div class="sp-note">
+              <strong>Лінійний алгоритм</strong> — команди виконуються строго одна за одною, крок за кроком!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Briefing -->
+      <div class="card" id="safety-block">
+        <div class="section-header">
+          <div>
+            <span class="step-badge">КРОК 1 • ІНСТРУКТАЖ З БЖД</span>
+            <h2>🛡️ БЖД-допуск: «Правда чи Фейк?»</h2>
+          </div>
+          <div class="badge-xp" id="safety-xp-badge">+40 XP</div>
+        </div>
+        <p class="section-lead">Перевір 4 правила безпеки за комп’ютером. Натисни <strong>Правда</strong> або <strong>Фейк</strong>!</p>
+
+        <div class="safety-grid" id="safety-grid"></div>
+        <div id="safety-summary" class="feedback-banner hidden"></div>
+
+        <div class="section-footer">
+          <button class="btn btn-primary" onclick="goToSection('sec-theory')">
+            Далі: 📖 Теорія (с. 60–63) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. THEORY (8 MIN) ==================== -->
+    <section id="sec-theory" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 2 • ТЕОРІЯ • С. 60–63</span>
+          <h2>Алгоритми, виконавці та середовище Скретч</h2>
+        </div>
+        <div class="section-progress">
+          Відкрито карток: <strong id="theory-count">1</strong>/4 <span class="badge-xp">+40 XP</span>
+        </div>
+      </div>
+
+      <div class="theory-tabs" role="tablist">
+        <button class="theory-tab active" data-tab="t-algo">1. Команда і Алгоритм</button>
+        <button class="theory-tab" data-tab="t-ways">2. 3 способи подання</button>
+        <button class="theory-tab" data-tab="t-steps">3. 6 етапів задачі</button>
+        <button class="theory-tab" data-tab="t-scratch">4. Вікно Scratch 3.0</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div class="theory-panel active card" id="t-algo">
+        <h3>🤖 Головні поняття уроку</h3>
+        <div class="cards-3">
+          <div class="info-tile">
+            <div class="tile-icon">📢</div>
+            <h4>Команда</h4>
+            <p>Це вказівка виконати певну дію. Наприклад: <em>«Зроби 10 кроків»</em>, <em>«Поверни праворуч»</em>.</p>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">🐱</div>
+            <h4>Виконавець і СКВ</h4>
+            <p><strong>Виконавець</strong> — той, хто розуміє та виконує команди (людина, собака, робот, спрайт). Набір усіх його команд — <strong>система команд виконавця (СКВ)</strong>.</p>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">📋</div>
+            <h4>Алгоритм і Програма</h4>
+            <p><strong>Алгоритм</strong> — чітка послідовність команд для розв’язання завдання. У Scratch виконавця звуть <strong>спрайтом</strong>, а програму — <strong>скриптом</strong>.</p>
+          </div>
+        </div>
+        <div class="tip-box">
+          💡 <strong>Лінійний алгоритм</strong> — це алгоритм, у якому всі команди виконуються послідовно одна за одною (згори вниз), без пропусків і повторень.
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div class="theory-panel card" id="t-ways">
+        <h3>🎨 3 способи подання алгоритмів</h3>
+        <div class="cards-3">
+          <div class="info-tile">
+            <div class="tile-icon">🗣️</div>
+            <h4>1. Словесний</h4>
+            <p>Словами — усно або письмово.</p>
+            <p class="muted-sm"><em>Приклад:</em> кулінарний рецепт, правила гри, прохання мами.</p>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">🗺️</div>
+            <h4>2. Графічний</h4>
+            <p>Малюнками, схемами зі стрілками, <strong>блок-схемами</strong>.</p>
+            <p class="muted-sm"><em>Приклад:</em> інструкція до LEGO, дорожні знаки, схема евакуації.</p>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">🧩</div>
+            <h4>3. Програмний</h4>
+            <p>Мовою програмування для комп’ютера.</p>
+            <p class="muted-sm"><em>Приклад:</em> скрипт із кольорових блоків у <strong>Scratch</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Mini sorting check -->
+        <div class="mini-check-box">
+          <h4>⚡ Швидка перевірка: який це спосіб подання?</h4>
+          <div class="way-quiz-grid" id="way-quiz-grid"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div class="theory-panel card" id="t-steps">
+        <h3>🧭 6 етапів розв’язування задачі на комп’ютері</h3>
+        <p>Як справжні програмісти створюють ігри та програми? Вони діють по кроках:</p>
+        <div class="steps-6-grid">
+          <div class="step-pill-card"><span>1</span><strong>Аналіз умови</strong><small>Що дано і що треба отримати?</small></div>
+          <div class="step-pill-card"><span>2</span><strong>Інформаційна модель</strong><small>Розміри сцени 480×360, кроки</small></div>
+          <div class="step-pill-card"><span>3</span><strong>Вибір виконавця</strong><small>Обираємо спрайт (напр. Кота)</small></div>
+          <div class="step-pill-card"><span>4</span><strong>Складання алгоритму</strong><small>Продумуємо порядок дій</small></div>
+          <div class="step-pill-card"><span>5</span><strong>Створення програми</strong><small>Збираємо скрипт у Scratch</small></div>
+          <div class="step-pill-card"><span>6</span><strong>Перевірка (тест)</strong><small>Тиснемо ⚑ і шукаємо баги</small></div>
+        </div>
+      </div>
+
+      <!-- Tab 4 -->
+      <div class="theory-panel card" id="t-scratch">
+        <h3>🗺️ 4 головні зони вікна Scratch 3.0</h3>
+        <div class="two-col">
+          <ul class="clean-list">
+            <li>🎨 <strong>Ліворуч — Палітра блоків:</strong> різнокольорові «цеглинки» команд (🟡 Події, 🔵 Рух, 🟣 Вигляд, 🩷 Звук).</li>
+            <li>🧩 <strong>Посередині — Поле скриптів:</strong> сюди перетягуємо та з’єднуємо блоки.</li>
+            <li>🎭 <strong>Праворуч угорі — Сцена (480×360 кроків):</strong> тут живе й рухається герой. <strong>⚑</strong> — Старт, <strong>🛑</strong> — Стоп.</li>
+            <li>🐱 <strong>Праворуч унизу — Спрайти і Тло:</strong> вибір персонажів і фону.</li>
+          </ul>
+          <div class="scratch-colors-card">
+            <h4>Кольори блоків на сьогодні:</h4>
+            <div class="sb sb-event">🟡 Події — кнопка СТАРТ (коли натиснуто ⚑)</div>
+            <div class="sb sb-motion">🔵 Рух — кроки та повороти героя</div>
+            <div class="sb sb-looks">🟣 Вигляд — слова, зміна образу, кольору й розміру</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-ghost" onclick="goToSection('sec-start')">← Назад</button>
+        <button class="btn btn-primary" onclick="goToSection('sec-lab')">
+          Далі: 🎮 Міні-Скретч тренажер →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MINI-SCRATCH LAB (12 MIN) ==================== -->
+    <section id="sec-lab" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 3 • ІНТЕРАКТИВНА ЛАБОРАТОРІЯ</span>
+          <h2>🎮 Міні-Скретч: збери та запусти лінійний алгоритм!</h2>
+        </div>
+        <div class="badge-xp" id="lab-xp-badge">+60 XP</div>
+      </div>
+
+      <div class="lab-challenges">
+        <div class="challenge-pill" id="ch-move">⬜ 1. Додай команду руху (кроки або поворот)</div>
+        <div class="challenge-pill" id="ch-look">⬜ 2. Додай зміну вигляду (образ, колір або розмір)</div>
+        <div class="challenge-pill" id="ch-run">⬜ 3. Додай привітання та натисни ⚑ Старт!</div>
+      </div>
+
+      <div class="scratch-ide">
+        <!-- Palette -->
+        <div class="card ide-palette">
+          <h4>🧱 Палітра блоків (клікни, щоб додати)</h4>
+          <div class="palette-group">
+            <span class="pg-label">🔵 Рух</span>
+            <button class="sb-btn sb-motion" data-cmd="move60">перемістити на 60 кроків</button>
+            <button class="sb-btn sb-motion" data-cmd="turn90">повернути праворуч на 90°</button>
+            <button class="sb-btn sb-motion" data-cmd="turnLeft90">повернути ліворуч на 90°</button>
+          </div>
+          <div class="palette-group">
+            <span class="pg-label">🟣 Вигляд</span>
+            <button class="sb-btn sb-looks" data-cmd="sayHi">говорити «Привіт!» 1 сек</button>
+            <button class="sb-btn sb-looks" data-cmd="nextCostume">наступний образ</button>
+            <button class="sb-btn sb-looks" data-cmd="changeColor">змінити ефект колір на 60</button>
+            <button class="sb-btn sb-looks" data-cmd="grow">змінити розмір на +15</button>
+          </div>
+        </div>
+
+        <!-- Script Workspace -->
+        <div class="card ide-scripts">
+          <div class="ide-head">
+            <h4>🧩 Поле скриптів</h4>
+            <div class="ide-mini-actions">
+              <button class="btn btn-sm btn-ghost" id="btn-undo-block">↩️ Крок назад</button>
+              <button class="btn btn-sm btn-ghost" id="btn-clear-blocks">🗑️ Очистити</button>
+            </div>
+          </div>
+          <div class="script-stack" id="script-stack">
+            <div class="sb sb-event">⚑ коли натиснуто зелений прапорець</div>
+            <div class="script-placeholder" id="script-placeholder">Клікай блоки ліворуч, щоб скласти лінійний алгоритм...</div>
+          </div>
+        </div>
+
+        <!-- Stage -->
+        <div class="card ide-stage-card">
+          <div class="ide-head">
+            <h4>🎭 Сцена (480 × 360)</h4>
+            <div class="stage-btns">
+              <button class="btn-flag" id="btn-run-script">⚑ Старт</button>
+              <button class="btn btn-sm btn-ghost" id="btn-reset-stage">🔄 Скинути</button>
+            </div>
+          </div>
+
+          <div class="scratch-stage" id="scratch-stage">
+            <div class="stage-grid"></div>
+            <div class="sprite-wrap" id="sprite-wrap">
+              <div class="speech-bubble hidden" id="speech-bubble">Привіт!</div>
+              <div class="cat-sprite" id="cat-sprite" aria-label="Спрайт Кіт">🐱</div>
+            </div>
+            <div class="stage-coords" id="stage-coords">x: 0 &nbsp; y: 0 &nbsp; напрямок: 90°</div>
+          </div>
+          <div id="lab-feedback" class="feedback-banner hidden"></div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-ghost" onclick="goToSection('sec-theory')">← Назад до теорії</button>
+        <button class="btn btn-primary" onclick="goToSection('sec-practice')">
+          Далі: 🐱 Практикум у Scratch →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PRACTICE (10 MIN) ==================== -->
+    <section id="sec-practice" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 4 • ПРАКТИКУМ У SCRATCH (10 ХВ)</span>
+          <h2>🐱 Справжня програма на scratch.mit.edu</h2>
+        </div>
+        <div class="badge-xp" id="practice-xp-badge">+50 XP</div>
+      </div>
+
+      <div class="card">
+        <div class="two-col">
+          <div>
+            <h3>🎯 Завдання: «Прогулянка Кота зі зміною вигляду»</h3>
+            <p>
+              Відкрий онлайн-редактор <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener"><strong>scratch.mit.edu</strong></a> (або програму Scratch на ПК) і створи свій перший лінійний скрипт!
+            </p>
+            <div class="tip-box">
+              🌐 <strong>Як увімкнути українську?</strong> Угорі ліворуч натисни іконку глобуса 🌐 та вибери <strong>Українська</strong>.
+            </div>
+          </div>
+          <div class="scratch-preview-card">
+            <div class="sp-title">🧩 Зразок скрипта (можеш додати своє!)</div>
+            <div class="sp-blocks">
+              <div class="sb sb-event">⚑ коли натиснуто зелений прапорець</div>
+              <div class="sb sb-motion">перейти до x: <span>-120</span> y: <span>0</span></div>
+              <div class="sb sb-looks">говорити <span>Всім привіт!</span> <span>2</span> сек</div>
+              <div class="sb sb-motion">ковзати <span>1</span> сек до x: <span>120</span> y: <span>0</span></div>
+              <div class="sb sb-looks">наступний образ</div>
+              <div class="sb sb-looks">змінити ефект <span>колір</span> на <span>25</span></div>
+              <div class="sb sb-looks">говорити <span>Я вмію кодити!</span> <span>2</span> сек</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>✅ Чекліст виконання (відмічай кроки!)</h3>
+        <div class="checklist" id="practice-checklist">
+          <label class="check-item">
+            <input type="checkbox" />
+            <span><strong>Крок 1.</strong> Відкрив Scratch та переконався, що інтерфейс українською мовою.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span><strong>Крок 2.</strong> Обрав фон (Тло) на свій смак (кнопка праворуч унизу).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span><strong>Крок 3.</strong> Склав лінійний скрипт: старт <code>коли натиснуто ⚑</code> → рух кота → зміна вигляду (образ / колір / слова).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span><strong>Крок 4.</strong> Натиснув <strong>⚑ Зелений прапорець</strong> і перевірив, що програма працює без помилок!</span>
+          </label>
+        </div>
+        <div id="practice-feedback" class="feedback-banner hidden"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-ghost" onclick="goToSection('sec-lab')">← Назад до Міні-Скретч</button>
+        <button class="btn btn-primary" onclick="goToSection('sec-quiz')">
+          Далі: 🏆 Фінал і ДЗ →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. QUIZ & HW (5 MIN) ==================== -->
+    <section id="sec-quiz" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 5 • БЛІЦ-ФІНАЛ І ДОМАШНЄ ЗАВДАННЯ</span>
+          <h2>🏆 Перевір свої знання та забери +60 XP!</h2>
+        </div>
+        <div class="badge-xp" id="quiz-xp-badge">+60 XP</div>
+      </div>
+
+      <div class="card">
+        <div id="quiz-container" class="quiz-list"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary btn-lg" id="btn-check-quiz">🎉 Перевірити відповіді</button>
+        </div>
+        <div id="quiz-result" class="feedback-banner hidden"></div>
+      </div>
+
+      <div class="two-col" style="margin-top: 20px;">
+        <div class="card">
+          <h3>🚦 Рефлексія «Світлофор»</h3>
+          <p class="muted-sm">Обери смайл і напиши його у чат Google Meet:</p>
+          <div class="traffic-grid">
+            <button class="traffic-btn" data-mood="green">
+              <span>🟢</span>
+              <strong>Усе вийшло!</strong>
+              <small>Вмію складати лінійні алгоритми</small>
+            </button>
+            <button class="traffic-btn" data-mood="yellow">
+              <span>🟡</span>
+              <strong>Майже все зрозумів</strong>
+              <small>Ще трохи потренуюсь у Scratch</small>
+            </button>
+            <button class="traffic-btn" data-mood="red">
+              <span>🔴</span>
+              <strong>Потрібна допомога</strong>
+              <small>Є питання до вчителя</small>
+            </button>
+          </div>
+          <div id="traffic-feedback" class="feedback-banner hidden"></div>
+        </div>
+
+        <div class="card hw-card">
+          <h3>📘 Домашнє завдання</h3>
+          <div class="hw-main">
+            <strong>Скласти у середовищі Скретч простий лінійний алгоритм (наприклад, рух виконавця та зміна його вигляду)</strong>
+          </div>
+          <ul class="clean-list">
+            <li>🐱 Створи проєкт на <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">scratch.mit.edu</a> (або в програмі Scratch).</li>
+            <li>📸 Зроби скріншот екрана (щоб було видно і <strong>скрипт</strong>, і <strong>сцену</strong>) або збережи файл <code>.sb3</code> та прикріпи в Google Classroom.</li>
+            <li>📖 За бажанням переглянь с. 60–63 підручника для закріплення термінів.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
