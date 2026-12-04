@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПР № 3 — Запити, критерії та SQL | dat.A Scribe</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body data-lab-id="pr3">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">dA</span>
+        <span>dat.A • Практикум 9 клас</span>
+      </a>
+      <nav class="nav-pills" aria-label="Навігація по практичних роботах">
+        <a class="nav-pill" href="./index.html">Усі ПР</a>
+        <a class="nav-pill" href="./pr1.html">ПР 1</a>
+        <a class="nav-pill" href="./pr2.html">ПР 2</a>
+        <a class="nav-pill active" href="./pr3.html">ПР 3</a>
+        <a class="nav-pill" href="./pr4.html">ПР 4</a>
+        <a class="nav-pill" href="./pr5.html">ПР 5</a>
+      </nav>
+      <a class="btn-open-site" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">Відкрити dat.A ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Практична робота № 3 • Тема 3 (с. 69–74)</span>
+      <h1>Запити з критеріями, об’єднання таблиць (JOIN) та SQL</h1>
+      <p><strong>Мета:</strong> навчитися відбирати потрібні записи за умовами, сортувати результати, об’єднувати зв’язані таблиці з обчисленням середнього балу (<code>AVG</code>) і писати власні SQL-запити.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">🚀 Відкрити dat-a.pp.ua</a>
+        <a class="btn btn-outline" href="./downloads/school_9.dta" download>⬇️ Завантажити school_9.dta</a>
+        <button class="btn btn-outline" type="button" data-copy-link>📋 Скопіювати посилання</button>
+      </div>
+    </section>
+
+    <div class="lab-progress-bar">
+      <div class="progress-info">
+        <div class="progress-text">
+          <span>Твій прогрес виконання</span>
+          <span id="progress-count">Виконано 0 з 7 кроків (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="reset-progress">🔄 Скинути</button>
+    </div>
+
+    <div class="callout warn">
+      <strong>Особливість dat.A:</strong> на відміну від Microsoft Access, у конструкторі запитів замість діалогових параметрів <code>[Введіть ім'я:]</code> умови вписуються безпосередньо в стовпець <em>Критерій</em>, у SQL-редакторі або через швидкі фільтри в <strong>Дані → Робота з даними</strong>.
+    </div>
+
+    <section class="scribe-list">
+      <!-- STEP 1 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Відкрий меню «Запити»</h2>
+              <p class="step-desc">У відкритій базі <code>school_9</code> натисни у верхньому меню <span class="ui-btn">Запити</span> → <span class="ui-btn primary">🔍 Створити запит</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Меню «Запити»</span></div>
+          <img src="./images/pr3_01.png" alt="Крок 1: Меню Запити" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Налаштуй запит із критеріями <code>Учні_9А_Київ</code></h2>
+              <p class="step-desc">Задай назву <code>Учні_9А_Київ</code>, таблицю <code>Учні</code> та додай 3 рядки кнопкою <span class="ui-btn">+ Додати рядок</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="step-details">
+          <ul>
+            <li><code>Прізвище_та_ім_я</code> — <em>Упорядкування</em>: <code>За зростанням</code>.</li>
+            <li><code>Клас</code> — <em>Критерій</em>: <code>==</code> та значення <code>9-А</code>.</li>
+            <li><code>Місто</code> — <em>Критерій</em>: <code>==</code> та значення <code>Київ</code>.</li>
+            <li>Натисни <span class="ui-btn primary">💾 Зберегти</span>, а потім <span class="ui-btn primary">🚩️ Виконати запит</span> (можеш також натиснути <span class="ui-btn">SQL</span>, щоб побачити згенерований код).</li>
+          </ul>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Конструктор запитів: Учні_9А_Київ</span></div>
+          <img src="./images/pr3_02.png" alt="Крок 2: Конструктор запиту Учні_9А_Київ" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Перевір результат виконання простого запиту</h2>
+              <p class="step-desc">У вікні результатів мають відобразитися лише учні <code>9-А</code> класу з міста <code>Київ</code>, відсортовані за алфавітом. Закрий вікно результату і конструктор.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Результат запиту Учні_9А_Київ</span></div>
+          <img src="./images/pr3_03.png" alt="Крок 3: Результат запиту Учні_9А_Київ" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <h2>Створи запит до зв’язаних таблиць <code>Середні_бали</code> (JOIN + AVG)</h2>
+              <p class="step-desc">Знову відкрий <span class="ui-btn">Запити</span> → <span class="ui-btn">🔍 Створити запит</span>, назви його <code>Середні_бали</code>, таблиця: <code>Оцінки</code>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="step-details">
+          <ul>
+            <li>Натисни <span class="ui-btn">🔗 Додати зв'язок</span> двічі й з’єднай: <code>Оцінки.id_учня ↔ Учні.id_учня</code> та <code>Оцінки.id_предмета ↔ Предмети.id_предмета</code>.</li>
+            <li>Рядок 1: таблиця <code>Учні</code>, поле <code>Прізвище_та_ім_я</code>, у стовпці <em>Група</em> обери групування за <code>Прізвище_та_ім_я</code>.</li>
+            <li>Рядок 2: таблиця <code>Оцінки</code>, поле <code>Річна</code>, у стовпці <em>Підсумки</em> обери <code>AVG</code> і впиши псевдонім <code>Середній_бал</code>.</li>
+            <li>Натисни <span class="ui-btn primary">💾 Зберегти</span> (цей запит знадобиться у <strong>ПР № 4</strong>!) та <span class="ui-btn primary">🚩️ Виконати запит</span>.</li>
+          </ul>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Конструктор запиту зі зв’язками та AVG</span></div>
+          <img src="./images/pr3_04.png" alt="Крок 4: Запит Середні_бали з JOIN і AVG" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">5</span>
+            <div>
+              <h2>Перевір обчислені середні бали учнів</h2>
+              <p class="step-desc">Переконайся, що для кожного учня обчислено середній річний бал. Закрий вікно результатів і конструктор.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Результат запиту Середні_бали</span></div>
+          <img src="./images/pr3_05.png" alt="Крок 5: Результат запиту Середні_бали" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 6 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">6</span>
+            <div>
+              <h2>Напиши власний SQL-запит <code>Відмінники</code></h2>
+              <p class="step-desc">Відкрий <span class="ui-btn">Запити</span> → <span class="ui-btn">✍️ SQL-запит</span>, введи назву <code>Відмінники</code>, скопіюй SQL-код нижче та натисни <span class="ui-btn primary">▶️ Виконати</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="code-block-wrap">
+          <button class="copy-code-btn" type="button">📋 Копіювати SQL</button>
+          <pre class="code-block">SELECT Учні.Прізвище_та_ім_я, Предмети.Назва_предмета, Оцінки.Річна
+FROM Оцінки
+JOIN Учні ON Оцінки.id_учня = Учні.id_учня
+JOIN Предмети ON Оцінки.id_предмета = Предмети.id_предмета
+WHERE Оцінки.Річна >= 10
+ORDER BY Оцінки.Річна DESC;</pre>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Редактор SQL-запиту</span></div>
+          <img src="./images/pr3_06.png" alt="Крок 6: Редактор SQL-запиту Відмінники" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 7 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">7</span>
+            <div>
+              <h2>Переглянь результат SQL-запиту</h2>
+              <p class="step-desc">У таблиці результатів виводяться лише високі оцінки (10–12 балів), відсортовані за спаданням. Збережи запит!</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Результат SQL-запиту «Відмінники»</span></div>
+          <img src="./images/pr3_07.png" alt="Крок 7: Результат SQL-запиту Відмінники" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <nav class="lab-footer-nav">
+      <a class="btn btn-ghost" href="./pr2.html">← Попередня: ПР № 2 (Форми)</a>
+      <a class="btn btn-primary" href="./pr4.html">Наступна: ПР № 4 (Звіти) →</a>
+    </nav>
+
+    <footer class="site-footer">
+      Інформатика • 9 клас • ПР № 3 • <a href="https://dat-a.pp.ua/" target="_blank" rel="noopener">dat-a.pp.ua</a>
+    </footer>
+  </main>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

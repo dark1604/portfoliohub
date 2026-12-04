@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПР № 4 — Створення звітів | dat.A Scribe</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body data-lab-id="pr4">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">dA</span>
+        <span>dat.A • Практикум 9 клас</span>
+      </a>
+      <nav class="nav-pills" aria-label="Навігація по практичних роботах">
+        <a class="nav-pill" href="./index.html">Усі ПР</a>
+        <a class="nav-pill" href="./pr1.html">ПР 1</a>
+        <a class="nav-pill" href="./pr2.html">ПР 2</a>
+        <a class="nav-pill" href="./pr3.html">ПР 3</a>
+        <a class="nav-pill active" href="./pr4.html">ПР 4</a>
+        <a class="nav-pill" href="./pr5.html">ПР 5</a>
+      </nav>
+      <a class="btn-open-site" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">Відкрити dat.A ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Практична робота № 4 • Тема 4 (с. 75–79)</span>
+      <h1>Створення підсумкового звіту успішності</h1>
+      <p><strong>Мета:</strong> сформувати охайний звіт <code>Звіт_успішності</code> на основі збереженого запиту <code>Середні_бали</code> (з ПР № 3) та підготувати його до друку або збереження у PDF.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">🚀 Відкрити dat-a.pp.ua</a>
+        <button class="btn btn-outline" type="button" data-copy-link>📋 Скопіювати посилання на ПР 4</button>
+      </div>
+    </section>
+
+    <div class="lab-progress-bar">
+      <div class="progress-info">
+        <div class="progress-text">
+          <span>Твій прогрес виконання</span>
+          <span id="progress-count">Виконано 0 з 4 кроків (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="reset-progress">🔄 Скинути</button>
+    </div>
+
+    <div class="callout tip">
+      <strong>Підказка:</strong> у <code>dat.A</code> групування та підсумкові обчислення (<code>AVG</code>, <code>SUM</code>, <code>COUNT</code>) виконуються в запиті (ПР № 3), а звіт підключається до збереженого запиту <code>*запит "Середні_бали"</code>.
+    </div>
+
+    <section class="scribe-list">
+      <!-- STEP 1 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Відкрий конструктор звітів</h2>
+              <p class="step-desc">У верхньому меню натисни <span class="ui-btn">Звіти</span> → <span class="ui-btn primary">📝 Створити звіт</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Меню «Звіти»</span></div>
+          <img src="./images/pr4_01.png" alt="Крок 1: Меню Звіти" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Додай заголовок і прив’яжи таблицю звіту до запиту <code>Середні_бали</code></h2>
+              <p class="step-desc">Задай <code>Назва звіту:</code> <code>Звіт_успішності</code>. Додай <span class="ui-btn">🔤 Напис</span> (<em>«Табель успішності учнів 9 класу»</em>), лінію <span class="ui-btn">──</span> та віджет <span class="ui-btn">Таблиця</span>. Двічі клікни по віджету таблиці й обери <code>*запит "Середні_бали"</code>, познач усі поля та натисни <span class="ui-btn primary">✅ OK</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Вибір джерела даних для таблиці звіту</span></div>
+          <img src="./images/pr4_02.png" alt="Крок 2: Прив'язка таблиці звіту до запиту Середні_бали" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Вирівняй макет і збережи звіт</h2>
+              <p class="step-desc">Розташуй заголовок, лінію та таблицю охайно по ширині сторінки (за потреби налаштуй шрифт кнопкою <span class="ui-btn">📝</span> або фільтр кнопкою <span class="ui-btn">Фільтр</span>). Натисни <span class="ui-btn primary">💾 Зберегти</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Готовий макет звіту в конструкторі</span></div>
+          <img src="./images/pr4_03.png" alt="Крок 3: Готовий макет звіту" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <h2>Переглянь звіт і підготуй до друку</h2>
+              <p class="step-desc">Натисни <span class="ui-btn">👁️ Перегляд</span> — ти побачиш сформований звіт із реальними середніми балами кожного учня. Кнопка <span class="ui-btn primary">🖨️ Друк</span> дозволяє одразу роздрукувати його або зберегти як PDF.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Попередній перегляд звіту «Звіт_успішності»</span></div>
+          <img src="./images/pr4_04.png" alt="Крок 4: Перегляд готового звіту з кнопкою Друк" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <nav class="lab-footer-nav">
+      <a class="btn btn-ghost" href="./pr3.html">← Попередня: ПР № 3 (Запити)</a>
+      <a class="btn btn-primary" href="./pr5.html">Наступна: ПР № 5 (Імпорт/Експорт) →</a>
+    </nav>
+
+    <footer class="site-footer">
+      Інформатика • 9 клас • ПР № 4 • <a href="https://dat-a.pp.ua/" target="_blank" rel="noopener">dat-a.pp.ua</a>
+    </footer>
+  </main>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

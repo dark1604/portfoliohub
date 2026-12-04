@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПР № 5 — Імпорт та експорт даних | dat.A Scribe</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body data-lab-id="pr5">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">dA</span>
+        <span>dat.A • Практикум 9 клас</span>
+      </a>
+      <nav class="nav-pills" aria-label="Навігація по практичних роботах">
+        <a class="nav-pill" href="./index.html">Усі ПР</a>
+        <a class="nav-pill" href="./pr1.html">ПР 1</a>
+        <a class="nav-pill" href="./pr2.html">ПР 2</a>
+        <a class="nav-pill" href="./pr3.html">ПР 3</a>
+        <a class="nav-pill" href="./pr4.html">ПР 4</a>
+        <a class="nav-pill active" href="./pr5.html">ПР 5</a>
+      </nav>
+      <a class="btn-open-site" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">Відкрити dat.A ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Практична робота № 5 • Тема 5 (с. 80–85)</span>
+      <h1>Імпорт та експорт даних: CSV, <code>.DTA</code> і SQLite</h1>
+      <p><strong>Мета:</strong> навчитися експортувати таблиці у CSV для аналізу в Excel / Google Таблицях, імпортувати нову таблицю <code>Гуртки</code> з CSV та зберігати резервні копії бази даних.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">🚀 Відкрити dat-a.pp.ua</a>
+        <a class="btn btn-outline" href="./downloads/clubs.csv" download>⬇️ Завантажити clubs.csv</a>
+        <button class="btn btn-outline" type="button" data-copy-link>📋 Скопіювати посилання</button>
+      </div>
+    </section>
+
+    <div class="lab-progress-bar">
+      <div class="progress-info">
+        <div class="progress-text">
+          <span>Твій прогрес виконання</span>
+          <span id="progress-count">Виконано 0 з 6 кроків (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="reset-progress">🔄 Скинути</button>
+    </div>
+
+    <section class="scribe-list">
+      <!-- STEP 1 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Відкрий «Робота з даними» для експорту</h2>
+              <p class="step-desc">У верхньому меню натисни <span class="ui-btn">Дані</span> → <span class="ui-btn">⚙️ Робота з даними</span>, вибери таблицю <code>Учні</code> та натисни <span class="ui-btn primary">📂 Відкрити</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Вибір таблиці або запиту в «Робота з даними»</span></div>
+          <img src="./images/pr5_01.png" alt="Крок 1: Модальне вікно Робота з даними" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Експортуй таблицю <code>Учні</code> у формат CSV</h2>
+              <p class="step-desc">У вікні перегляду даних натисни <span class="ui-btn primary">📤 Експорт в CSV</span> — на комп’ютер завантажиться файл <code>.csv</code>, який можна відкрити в Excel або Google Таблицях. Закрий вікно (<span class="ui-btn">❌ Закрити</span>).</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Перегляд даних та кнопка «Експорт в CSV»</span></div>
+          <img src="./images/pr5_02.png" alt="Крок 2: Експорт таблиці Учні в CSV" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Імпортуй нову таблицю з CSV-файлу або буфера обміну</h2>
+              <p class="step-desc">Відкрий <span class="ui-btn">Таблиці</span> → <span class="ui-btn">🗂️ Імпорт з CSV</span>. Завантаж файл <a href="./downloads/clubs.csv" download><code>clubs.csv</code></a> кнопкою <span class="ui-btn">🗂️ Файл</span> або скопіюй текст нижче і натисни <span class="ui-btn">📋 Вставити з буфера</span>. Перевір попередній перегляд і натисни <span class="ui-btn primary">✅ Імпорт</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="code-block-wrap">
+          <button class="copy-code-btn" type="button">📋 Копіювати CSV</button>
+          <pre class="code-block">Назва_гуртка;Керівник;Кабінет
+Робототехніка;Коваленко І.П.;204
+Кібербезпека;Мельник О.В.;301
+Вебдизайн;Савченко Т.М.;208</pre>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Попередній перегляд CSV перед імпортом</span></div>
+          <img src="./images/pr5_03.png" alt="Крок 3: Попередній перегляд імпорту CSV" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <h2>Підтвердь назву таблиці та первинний ключ</h2>
+              <p class="step-desc">У вікні <strong>«Підтвердження імпорту»</strong> введи назву таблиці <code>Гуртки</code>, залиш автоматичне додавання первинного ключа та натисни <span class="ui-btn primary">💾 Зберегти</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Підтвердження імпорту таблиці «Гуртки»</span></div>
+          <img src="./images/pr5_04.png" alt="Крок 4: Підтвердження імпорту" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">5</span>
+            <div>
+              <h2>Перевір нову таблицю <code>Гуртки</code> на робочому полі</h2>
+              <p class="step-desc">У блоці <strong>📄 Таблиці</strong> тепер 4 таблиці: <code>Учні</code>, <code>Предмети</code>, <code>Оцінки</code> та щойно імпортована <code>Гуртки</code>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Робоча область з імпортованою таблицею «Гуртки»</span></div>
+          <img src="./images/pr5_05.png" alt="Крок 5: Таблиця Гуртки на робочому полі" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 6 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">6</span>
+            <div>
+              <h2>Створи резервні копії всієї бази даних</h2>
+              <p class="step-desc">Відкрий меню <span class="ui-btn">Файл</span> та збережи готовий проєкт у двох форматах: <span class="ui-btn primary">📦 Зберегти як .DTA</span> (для подальшого відкриття в dat.A) і <span class="ui-btn">📤 Експорт в sqlite DB</span> (стандартний файл SQLite).</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Меню «Файл»: збереження .DTA та експорт у SQLite</span></div>
+          <img src="./images/pr5_06.png" alt="Крок 6: Меню Файл для збереження БД" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <nav class="lab-footer-nav">
+      <a class="btn btn-ghost" href="./pr4.html">← Попередня: ПР № 4 (Звіти)</a>
+      <a class="btn btn-primary" href="./index.html">🎉 Повернутися до всіх ПР</a>
+    </nav>
+
+    <footer class="site-footer">
+      Інформатика • 9 клас • ПР № 5 • <a href="https://dat-a.pp.ua/" target="_blank" rel="noopener">dat-a.pp.ua</a>
+    </footer>
+  </main>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

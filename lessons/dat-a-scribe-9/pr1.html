@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПР № 1 — Створення БД та таблиць | dat.A Scribe</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body data-lab-id="pr1">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">dA</span>
+        <span>dat.A • Практикум 9 клас</span>
+      </a>
+      <nav class="nav-pills" aria-label="Навігація по практичних роботах">
+        <a class="nav-pill" href="./index.html">Усі ПР</a>
+        <a class="nav-pill active" href="./pr1.html">ПР 1</a>
+        <a class="nav-pill" href="./pr2.html">ПР 2</a>
+        <a class="nav-pill" href="./pr3.html">ПР 3</a>
+        <a class="nav-pill" href="./pr4.html">ПР 4</a>
+        <a class="nav-pill" href="./pr5.html">ПР 5</a>
+      </nav>
+      <a class="btn-open-site" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">Відкрити dat.A ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Практична робота № 1 • Тема 1 (с. 58–64)</span>
+      <h1>Створення бази даних <code>school_9</code> та трьох зв’язаних таблиць</h1>
+      <p><strong>Мета:</strong> навчитися створювати нову БД у dat.A, задавати поля й типи даних, налаштовувати первинні ключі (<code>🔑</code>) та зовнішні ключі (<code>📌</code>) із підстановкою (<code>🛟</code>).</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">🚀 Відкрити dat-a.pp.ua</a>
+        <button class="btn btn-outline" type="button" data-copy-link>📋 Скопіювати посилання на ПР 1</button>
+      </div>
+    </section>
+
+    <div class="lab-progress-bar">
+      <div class="progress-info">
+        <div class="progress-text">
+          <span>Твій прогрес виконання</span>
+          <span id="progress-count">Виконано 0 з 8 кроків (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="reset-progress">🔄 Скинути</button>
+    </div>
+
+    <div class="callout tip">
+      <strong>Порада:</strong> клікни на будь-який скріншот, щоб збільшити його на весь екран. Позначай галочкою виконані кроки — прогрес зберігається автоматично!
+    </div>
+
+    <section class="scribe-list">
+      <!-- STEP 1 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Відкрий меню створення нової бази даних</h2>
+              <p class="step-desc">Перейди на <a href="https://dat-a.pp.ua/" target="_blank" rel="noopener">dat-a.pp.ua</a> та у верхньому меню натисни <span class="ui-btn">Файл</span> → <span class="ui-btn primary">🚀 Нова база даних</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>dat-a.pp.ua — Меню «Файл» (клікни для збільшення)</span></div>
+          <img src="./images/pr1_01.png" alt="Крок 1: Меню Файл -> Нова база даних" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Задай ім’я бази даних і перейди до першої таблиці</h2>
+              <p class="step-desc">У вікні <strong>«Створення нового файлу бази даних»</strong> введи <code>school_9</code> у поле <em>Ім'я файлу (без розширення)</em> та натисни <span class="ui-btn primary">➕ Таблиця</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Створення БД school_9</span></div>
+          <img src="./images/pr1_02.png" alt="Крок 2: Модальне вікно створення БД school_9" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Створи таблицю <code>Учні</code></h2>
+              <p class="step-desc">Введи назву таблиці <code>Учні</code>, додай 6 полів кнопкою <span class="ui-btn">➕ Додати поле</span> та натисни <span class="ui-btn primary">💾 Зберегти</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="step-details">
+          <ul>
+            <li><code>id_учня</code> — спочатку впиши назву, потім постав прапорець <code>🔑</code> і на запит про автоінкремент натисни <span class="ui-btn primary">👍 Так</span> (тип стане <code>Ціле число</code>).</li>
+            <li><code>Прізвище_та_ім_я</code> — <code>Текст</code>; <code>Клас</code> — <code>Текст</code>; <code>Місто</code> — <code>Текст</code>.</li>
+            <li><code>Дата_народження</code> — <code>Дата</code>; <code>Пільги</code> — <code>Так/Ні</code>.</li>
+          </ul>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Структура таблиці «Учні»</span></div>
+          <img src="./images/pr1_03.png" alt="Крок 3: Структура таблиці Учні" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <h2>Створи таблицю <code>Предмети</code></h2>
+              <p class="step-desc">Відкрий <span class="ui-btn">Таблиці</span> → <span class="ui-btn">📄 Створити таблицю</span>, назви її <code>Предмети</code>, додай 3 поля та збережи.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="step-details">
+          <ul>
+            <li><code>id_предмета</code> — <code>🔑</code> → <span class="ui-btn primary">👍 Так</span> (<code>Ціле число</code>)</li>
+            <li><code>Назва_предмета</code> — <code>Текст</code></li>
+            <li><code>Учитель</code> — <code>Текст</code></li>
+          </ul>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Структура таблиці «Предмети»</span></div>
+          <img src="./images/pr1_04.png" alt="Крок 4: Структура таблиці Предмети" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">5</span>
+            <div>
+              <h2>Створи зв’язану таблицю <code>Оцінки</code> (зовнішні ключі <code>📌</code> + підстановка <code>🛟</code>)</h2>
+              <p class="step-desc">Відкрий <span class="ui-btn">Таблиці</span> → <span class="ui-btn">📄 Створити таблицю</span>, назви її <code>Оцінки</code> та налаштуй зв’язки з таблицями <code>Учні</code> та <code>Предмети</code>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="step-details">
+          <ul>
+            <li><code>id_оцінки</code> — <code>🔑</code> → <code>Ціле число</code>.</li>
+            <li><code>id_учня</code> — <code>Ціле число</code> → постав прапорець <code>📌</code> → <code>Таблиця 📌</code>: <code>Учні</code>, <code>Поле 📌</code>: <code>id_учня</code>, постав прапорець <code>🛟</code> (<em>Підстановка</em>).</li>
+            <li><code>id_предмета</code> — <code>Ціле число</code> → постав <code>📌</code> → <code>Таблиця 📌</code>: <code>Предмети</code>, <code>Поле 📌</code>: <code>id_предмета</code>, постав <code>🛟</code>.</li>
+            <li><code>Семестр_1</code>, <code>Семестр_2</code>, <code>Річна</code> — <code>Ціле число</code> → натисни <span class="ui-btn primary">💾 Зберегти</span>.</li>
+          </ul>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Таблиця «Оцінки» із зовнішніми ключами 📌 та підстановкою 🛟</span></div>
+          <img src="./images/pr1_05.png" alt="Крок 5: Структура таблиці Оцінки зі зв'язками" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 6 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">6</span>
+            <div>
+              <h2>Перевір усі 3 таблиці на робочому полі</h2>
+              <p class="step-desc">У блоці <strong>📄 Таблиці</strong> мають відображатися <code>Учні</code>, <code>Предмети</code> та <code>Оцінки</code>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Робоча область БД school_9</span></div>
+          <img src="./images/pr1_06.png" alt="Крок 6: Усі 3 таблиці на робочому полі" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 7 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">7</span>
+            <div>
+              <h2>Заповни таблиці <code>Учні</code> та <code>Предмети</code> тестовими даними</h2>
+              <p class="step-desc">Клікни по іконці <strong>Учні</strong> → натискай <span class="ui-btn">+ Додати рядок</span> → введи 4 записи (нижче) → <span class="ui-btn primary">💾 Зберегти</span>. Так само заповни 3 предмети в <strong>Предмети</strong> (<code>Інформатика</code>, <code>Математика</code>, <code>Англійська мова</code>).</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="step-details">
+          <table class="mini-table">
+            <thead><tr><th>Прізвище_та_ім_я</th><th>Клас</th><th>Місто</th><th>Дата_народження</th><th>Пільги</th></tr></thead>
+            <tbody>
+              <tr><td>Коваленко Олександр</td><td>9-А</td><td>Київ</td><td>2011-03-14</td><td>Ні</td></tr>
+              <tr><td>Бондаренко Марія</td><td>9-А</td><td>Київ</td><td>2011-07-22</td><td>Так</td></tr>
+              <tr><td>Шевченко Дмитро</td><td>9-Б</td><td>Львів</td><td>2011-11-05</td><td>Ні</td></tr>
+              <tr><td>Мельник Софія</td><td>9-А</td><td>Одеса</td><td>2012-01-18</td><td>Ні</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Введення записів у таблицю «Учні»</span></div>
+          <img src="./images/pr1_07.png" alt="Крок 7: Заповнена таблиця Учні" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 8 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">8</span>
+            <div>
+              <h2>Заповни таблицю <code>Оцінки</code> за допомогою випадаючих списків</h2>
+              <p class="step-desc">Клікни по таблиці <strong>Оцінки</strong> → додай 6 записів. Завдяки підстановці <code>🛟</code> ти одразу бачиш імена учнів і назви предметів замість числових ID! Натисни <span class="ui-btn primary">💾 Зберегти</span>, а потім збережи базу: <span class="ui-btn">Файл</span> → <span class="ui-btn">📦 Зберегти як .DTA</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Заповнена таблиця «Оцінки» з підстановкою</span></div>
+          <img src="./images/pr1_08.png" alt="Крок 8: Заповнена таблиця Оцінки" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <nav class="lab-footer-nav">
+      <a class="btn btn-ghost" href="./index.html">← До списку ПР</a>
+      <a class="btn btn-primary" href="./pr2.html">Наступна: ПР № 2 (Форми) →</a>
+    </nav>
+
+    <footer class="site-footer">
+      Інформатика • 9 клас • ПР № 1 • <a href="https://dat-a.pp.ua/" target="_blank" rel="noopener">dat-a.pp.ua</a>
+    </footer>
+  </main>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПР № 2 — Форми для введення даних | dat.A Scribe</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body data-lab-id="pr2">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">dA</span>
+        <span>dat.A • Практикум 9 клас</span>
+      </a>
+      <nav class="nav-pills" aria-label="Навігація по практичних роботах">
+        <a class="nav-pill" href="./index.html">Усі ПР</a>
+        <a class="nav-pill" href="./pr1.html">ПР 1</a>
+        <a class="nav-pill active" href="./pr2.html">ПР 2</a>
+        <a class="nav-pill" href="./pr3.html">ПР 3</a>
+        <a class="nav-pill" href="./pr4.html">ПР 4</a>
+        <a class="nav-pill" href="./pr5.html">ПР 5</a>
+      </nav>
+      <a class="btn-open-site" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">Відкрити dat.A ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Практична робота № 2 • Тема 2 (с. 65–68)</span>
+      <h1>Створення форми <code>Картка_учня</code> для введення даних</h1>
+      <p><strong>Мета:</strong> спроєктувати зручну форму в <em>Конструкторі форми</em>, прив’язати поля таблиці <code>Учні</code> (без автоматичного <code>id_учня</code>), додати кнопку закриття та ввести нові записи через форму.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="https://dat-a.pp.ua/" target="_blank" rel="noopener">🚀 Відкрити dat-a.pp.ua</a>
+        <a class="btn btn-outline" href="./downloads/school_9.dta" download>⬇️ Завантажити school_9.dta</a>
+        <button class="btn btn-outline" type="button" data-copy-link>📋 Скопіювати посилання</button>
+      </div>
+    </section>
+
+    <div class="lab-progress-bar">
+      <div class="progress-info">
+        <div class="progress-text">
+          <span>Твій прогрес виконання</span>
+          <span id="progress-count">Виконано 0 з 6 кроків (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="reset-progress">🔄 Скинути</button>
+    </div>
+
+    <div class="callout tip">
+      <strong>Перед початком:</strong> відкрий базу <code>school_9</code> (через <strong>Файл → 💼 Сховище баз даних</strong> або імпортуй <code>school_9.dta</code> через <strong>Файл → 📂 Відкрити з .DTA</strong>).
+    </div>
+
+    <section class="scribe-list">
+      <!-- STEP 1 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Відкрий Конструктор форми</h2>
+              <p class="step-desc">У верхньому меню натисни <span class="ui-btn">Форми</span> → <span class="ui-btn primary">📑 Створити форму</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Меню «Форми»</span></div>
+          <img src="./images/pr2_01.png" alt="Крок 1: Меню Форми -> Створити форму" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Додай заголовок, поля та прив’яжи їх до таблиці <code>Учні</code></h2>
+              <p class="step-desc">Угорі задай <code>Назва форми:</code> <code>Картка_учня</code>, <code>Таблиця:</code> <code>Учні</code>. Додай <span class="ui-btn">🔤 Напис</span> (<em>«Анкета учня 9 класу»</em>) та 5 елементів <span class="ui-btn">Поле</span>. <strong>Двічі клікни</strong> на кожному полі, щоб відкрити <em>«Виберіть джерело даних»</em> і прив’язати: <code>Прізвище_та_ім_я</code>, <code>Клас</code>, <code>Місто</code>, <code>Дата_народження</code>, <code>Пільги</code> (без <code>id_учня</code>!).</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Прив’язка поля до джерела даних</span></div>
+          <img src="./images/pr2_02.png" alt="Крок 2: Прив'язка поля у Конструкторі форми" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Додай і налаштуй кнопку «Закрити»</h2>
+              <p class="step-desc">Натисни <span class="ui-btn">Кнопка</span> праворуч, розмісти її під полями та <strong>двічі клікни</strong> по ній. У вікні <em>«Налаштування кнопки»</em> впиши текст <code>Закрити</code>, вибери дію <code>Закрити форму</code> і натисни <span class="ui-btn primary">Зберегти</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Налаштування кнопки форми</span></div>
+          <img src="./images/pr2_03.png" alt="Крок 3: Налаштування кнопки Закрити" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <h2>Вирівняй елементи та збережи форму</h2>
+              <p class="step-desc">Переконайся, що поля розташовані рівно, без накладання, та натисни <span class="ui-btn primary">💾 Зберегти</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Готова форма «Картка_учня» у Конструкторі</span></div>
+          <img src="./images/pr2_04.png" alt="Крок 4: Готова форма у Конструкторі" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">5</span>
+            <div>
+              <h2>Переглянь записи у формі</h2>
+              <p class="step-desc">Натисни <span class="ui-btn">👁️ Перегляд</span> та погортай існуючих учнів кнопками навігації <span class="ui-btn">⏮ ◀ ▶ ⏭</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Режим перегляду форми «Картка_учня»</span></div>
+          <img src="./images/pr2_05.png" alt="Крок 5: Перегляд запису у формі" loading="lazy">
+        </div>
+      </article>
+
+      <!-- STEP 6 -->
+      <article class="scribe-step">
+        <div class="step-head">
+          <div class="step-title-wrap">
+            <span class="step-num">6</span>
+            <div>
+              <h2>Додай нового учня через форму</h2>
+              <p class="step-desc">Натисни <span class="ui-btn primary">➕ Новий</span>, введи дані нового учня (наприклад: <code>Ткачук Андрій</code>, <code>9-А</code>, <code>Київ</code>, <code>2011-05-19</code>, без пільг) і натисни <span class="ui-btn primary">💾 Зберегти</span>.</p>
+            </div>
+          </div>
+          <label class="step-check"><input type="checkbox"> Виконано</label>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar"><div class="shot-dots"><span></span><span></span><span></span></div><span>Додавання нового запису через форму</span></div>
+          <img src="./images/pr2_06.png" alt="Крок 6: Додавання нового запису у формі" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <nav class="lab-footer-nav">
+      <a class="btn btn-ghost" href="./pr1.html">← Попередня: ПР № 1 (Таблиці)</a>
+      <a class="btn btn-primary" href="./pr3.html">Наступна: ПР № 3 (Запити) →</a>
+    </nav>
+
+    <footer class="site-footer">
+      Інформатика • 9 клас • ПР № 2 • <a href="https://dat-a.pp.ua/" target="_blank" rel="noopener">dat-a.pp.ua</a>
+    </footer>
+  </main>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
