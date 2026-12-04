@@ -401,6 +401,23 @@
     "file": "content/cs-5/rozdil-3-stvoriuiemo-tema-4-tablytsi.md"
   },
   {
+    "id": "cs-g5-rozdil-3-tables-lesson",
+    "title": "Інтерактивний урок: Таблиці. Створення таблиці (с. 97–100, 111)",
+    "subject": "Інформатика",
+    "grade": 5,
+    "section": "Розділ 3. Створюємо документ",
+    "readingTime": "45 хв",
+    "tags": [
+      "5 клас",
+      "Розділ 3. Створюємо документ",
+      "Таблиці",
+      "Word",
+      "Інтерактив"
+    ],
+    "summary": "Інтерактивний урок на 45 хвилин: БЖД, теорія (Word / Google Документи), конструктор таблиць, практикум і фінальний бліц-квіз.",
+    "externalUrl": "./lessons/tables-5/index.html"
+  },
+  {
     "id": "cs-g5-rozdil-3-stvoriuiemo-tema-5-perevirka-ta-druk",
     "title": "Тема 5. Перевірка та друк (с. 104–111)",
     "subject": "Інформатика",

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Таблиці. Створення таблиці — 5 клас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top HUD -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📊</div>
+        <div class="brand-text">
+          <span class="brand-badge">5 КЛАС • WORD / GOOGLE ДОКУМЕНТИ • С. 97–100, 111</span>
+          <h1>Таблиці. Створення таблиці</h1>
+        </div>
+      </div>
+
+      <nav class="mission-nav" aria-label="Етапи уроку">
+        <button class="nav-pill active" data-target="sec-start">
+          <span class="pill-num">⚡</span>
+          <span class="pill-label">Старт і БЖД</span>
+          <span class="pill-time">5 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-theory">
+          <span class="pill-num">📖</span>
+          <span class="pill-label">Теорія</span>
+          <span class="pill-time">10 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-lab">
+          <span class="pill-num">🧪</span>
+          <span class="pill-label">Лабораторія</span>
+          <span class="pill-time">10 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-practice">
+          <span class="pill-num">💻</span>
+          <span class="pill-label">Практикум</span>
+          <span class="pill-time">15 хв</span>
+        </button>
+        <button class="nav-pill" data-target="sec-quiz">
+          <span class="pill-num">🏆</span>
+          <span class="pill-label">Фінал і ДЗ</span>
+          <span class="pill-time">5 хв</span>
+        </button>
+      </nav>
+
+      <div class="hud-controls">
+        <button id="timer-btn" class="timer-pill" title="Таймер уроку (натисни, щоб запустити або поставити на паузу)">
+          <span class="timer-dot" id="timer-dot"></span>
+          <span id="timer-display">45:00</span>
+        </button>
+        <div class="xp-pill" title="Твої зароблені бали за урок">
+          <span>⭐</span>
+          <span id="xp-value">0</span>
+          <span class="xp-max">/ 250 XP</span>
+        </div>
+        <button id="sound-toggle" class="icon-btn" title="Увімкнути або вимкнути звуки" aria-pressed="true">🔊</button>
+      </div>
+    </div>
+    <div class="lesson-progress-track" aria-hidden="true">
+      <div class="lesson-progress-bar" id="lesson-progress-bar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. START & SAFETY (5 MIN) ==================== -->
+    <section id="sec-start" class="module-section active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="tag-row">
+            <span class="tag tag-indigo">⏱️ Урок на 45 хвилин</span>
+            <span class="tag tag-emerald">📘 Підручник: с. 97–100, 111</span>
+            <span class="tag tag-amber">📊 Word / Google Docs</span>
+          </div>
+          <h2>Наведи ідеальний порядок у даних за допомогою таблиць!</h2>
+          <p class="hero-desc">
+            Розклад уроків, список улюблених ігор, турнірна сітка чи контакти друзів — суцільним текстом це читати важко.
+            Сьогодні ти навчишся <strong>створювати таблиці</strong>, оформлювати їх <strong>кольором і межами</strong>,
+            додавати <strong>рядки й стовпці</strong> та набирати текст без жодної помилки!
+          </p>
+
+          <div class="roadmap-grid">
+            <div class="roadmap-item">
+              <span class="rm-time">5 хв</span>
+              <strong>Старт і БЖД</strong>
+              <small>4 швидкі правила</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">10 хв</span>
+              <strong>Теорія</strong>
+              <small>С. 97–100 і 111</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">10 хв</span>
+              <strong>Лабораторія</strong>
+              <small>Конструктор таблиць</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">15 хв</span>
+              <strong>Практикум</strong>
+              <small>Трекер / Розклад</small>
+            </div>
+            <div class="roadmap-item">
+              <span class="rm-time">5 хв</span>
+              <strong>Фінал і ДЗ</strong>
+              <small>Бліц-квіз і звіт</small>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="scrollToSafety()">
+              🛡️ Пройти інструктаж з БЖД
+            </button>
+            <button class="btn btn-ghost" onclick="toggleTimer()">
+              ⏱️ Запустити таймер 45 хв
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="before-after-card">
+            <div class="ba-tabs">
+              <button class="ba-tab active" data-ba="after">✨ З таблицею</button>
+              <button class="ba-tab" data-ba="before">📄 Без таблиці (хаос)</button>
+            </div>
+            <div class="ba-preview" id="ba-preview">
+              <!-- Populated by JS or default after-mode -->
+              <div id="ba-view-after" class="ba-page">
+                <div class="ba-doc-title">🗓️ Розклад на вівторок</div>
+                <table class="mini-demo-table">
+                  <thead>
+                    <tr>
+                      <th>№</th>
+                      <th>Предмет</th>
+                      <th>Час</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Математика</td>
+                      <td>08:30</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Українська мова</td>
+                      <td>09:25</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td><strong>Інформатика 💻</strong></td>
+                      <td>10:25</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="ba-caption">Одразу видно час, номер і предмет — за 1 секунду!</div>
+              </div>
+
+              <div id="ba-view-before" class="ba-page hidden">
+                <div class="ba-doc-title">Розклад на вівторок</div>
+                <p class="ba-chaos-text">
+                  1 урок математика о 8:30 потім 2 урок українська мова о 9:25 а третій урок інформатика починається о 10:25 і ще не забути зошит...
+                </p>
+                <div class="ba-caption bad">Очі розбігаються! Важко швидко знайти потрібний час.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Briefing Game -->
+      <div class="card safety-card" id="safety-block">
+        <div class="section-header">
+          <div>
+            <span class="step-badge">КРОК 1 • ІНСТРУКТАЖ З БЖД</span>
+            <h2>🛡️ БЖД-допуск: «Правда чи Фейк?»</h2>
+          </div>
+          <div class="badge-xp" id="safety-xp-badge">+40 XP</div>
+        </div>
+        <p class="section-lead">Перед роботою за комп’ютером перевір 4 ситуації. Натисни <strong>Правда</strong> або <strong>Фейк</strong>!</p>
+
+        <div class="safety-grid" id="safety-grid"></div>
+        <div id="safety-summary" class="feedback-banner hidden"></div>
+
+        <div class="section-footer">
+          <button class="btn btn-primary" onclick="goToSection('sec-theory')">
+            Далі: 📖 Теорія (с. 97–100, 111) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. THEORY (10 MIN) ==================== -->
+    <section id="sec-theory" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 2 • ТЕОРІЯ • С. 97–100, 111</span>
+          <h2>Анатомія таблиці та правила набору тексту</h2>
+        </div>
+        <div class="section-progress">
+          Відкрито карток: <strong id="theory-count">1</strong>/4 <span class="badge-xp">+40 XP</span>
+        </div>
+      </div>
+
+      <div class="theory-tabs" role="tablist">
+        <button class="theory-tab active" data-tab="t-anatomy">1. Що таке таблиця?</button>
+        <button class="theory-tab" data-tab="t-create">2. Як створити?</button>
+        <button class="theory-tab" data-tab="t-style">3. Оформлення і редагування</button>
+        <button class="theory-tab" data-tab="t-typing">4. Правила набору (с. 111)</button>
+      </div>
+
+      <!-- Tab 1: Anatomy -->
+      <div class="theory-panel active card" id="t-anatomy">
+        <div class="two-col">
+          <div>
+            <h3>📊 З чого складається таблиця?</h3>
+            <p><strong>Таблиця</strong> — це сукупність <strong>рядків</strong> і <strong>стовпців</strong>, на перетині яких утворюються <strong>клітинки</strong>.</p>
+            <ul class="clean-list">
+              <li>➡️ <strong>Рядок</strong> — горизонтальна смуга клітинок (зліва направо).</li>
+              <li>⬇️ <strong>Стовпець</strong> — вертикальна смуга клітинок (згори вниз).</li>
+              <li>🔲 <strong>Клітинка</strong> — один «будиночок» на перетині рядка й стовпця.</li>
+            </ul>
+            <div class="tip-box">
+              💡 <strong>Порада:</strong> Щоб швидко перестрибнути у наступну клітинку з клавіатури, натискай клавішу <code>Tab</code>!
+            </div>
+          </div>
+
+          <div class="interactive-anatomy">
+            <div class="anatomy-controls">
+              <button class="btn-chip active" data-highlight="row">➡️ Підсвітити рядок</button>
+              <button class="btn-chip" data-highlight="col">⬇️ Підсвітити стовпець</button>
+              <button class="btn-chip" data-highlight="cell">🔲 Підсвітити клітинку</button>
+            </div>
+            <table class="anatomy-table" id="anatomy-table">
+              <tr>
+                <td data-r="0" data-c="0">Ім’я</td>
+                <td data-r="0" data-c="1">Клас</td>
+                <td data-r="0" data-c="2">Хобі</td>
+              </tr>
+              <tr>
+                <td data-r="1" data-c="0">Олена</td>
+                <td data-r="1" data-c="1">5-А</td>
+                <td data-r="1" data-c="2">Малювання</td>
+              </tr>
+              <tr>
+                <td data-r="2" data-c="0">Максим</td>
+                <td data-r="2" data-c="1">5-А</td>
+                <td data-r="2" data-c="2">Футбол</td>
+              </tr>
+            </table>
+            <p class="anatomy-caption" id="anatomy-caption">
+              Зараз підсвічено <strong>2-й рядок</strong> (горизонтальна лінія клітинок).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Create -->
+      <div class="theory-panel card" id="t-create">
+        <h3>🛠️ 3 способи створити таблицю (с. 97–98)</h3>
+        <div class="cards-3">
+          <div class="info-tile">
+            <div class="tile-icon">🟦</div>
+            <h4>1. Сітка мишею</h4>
+            <p><strong>Word:</strong> <code>Вставлення → Таблиця</code><br/><strong>Google Docs:</strong> <code>Вставити → Таблиця</code></p>
+            <p class="muted-sm">Проведи курсором по квадратиках (напр. <code>4×4</code>) і клікни — таблиця миттєво з’явиться!</p>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">🔢</div>
+            <h4>2. Точний розмір (Word)</h4>
+            <p><code>Вставлення → Таблиця → Вставити таблицю…</code></p>
+            <p class="muted-sm">Зручно, коли потрібно більше ніж 10 стовпців або 8 рядків (наприклад, 7×15). Вводиш точні числа й тиснеш <strong>ОК</strong>.</p>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">⚡</div>
+            <h4>3. Експрес-таблиці (Word)</h4>
+            <p><code>Вставлення → Таблиця → Експрес-таблиці</code></p>
+            <p class="muted-sm">Готові шаблони календарів і списків. Їх можна змінювати й перефарбовувати під себе.</p>
+          </div>
+        </div>
+        <div class="tip-box">
+          ☁️ <strong>А що в Google Документах?</strong> У Google Docs теж є сітка (до 20×20!) і готові <strong>Шаблони таблиць</strong> у меню <code>Вставити → Таблиця → Шаблони таблиць</code>.
+        </div>
+      </div>
+
+      <!-- Tab 3: Format & Edit -->
+      <div class="theory-panel card" id="t-style">
+        <h3>🎨 Оформлення та редагування (с. 98–100)</h3>
+        <div class="two-col">
+          <div class="feature-box">
+            <h4>✨ Як зробити красиво?</h4>
+            <ul class="clean-list">
+              <li><strong>Стилі таблиць (Word):</strong> вкладка <code>Конструктор таблиць</code> — готовий дизайн в 1 клік!</li>
+              <li><strong>Заливка клітинок:</strong> іконка «відерце» 🎨 — зафарбовує фон виділених клітинок.</li>
+              <li><strong>Межі таблиці:</strong> можна змінити товщину, колір ліній або залишити лише зовнішні межі.</li>
+            </ul>
+            <div class="warn-box">
+              ⚠️ <strong>Золоте правило:</strong> Перед тим як фарбувати клітинки або змінювати межі — <strong>спочатку виділи їх</strong>!
+            </div>
+          </div>
+
+          <div class="feature-box">
+            <h4>➕ Не вистачило рядків чи стовпців?</h4>
+            <p>Не видаляй таблицю! Просто додай нові:</p>
+            <ol class="clean-ol">
+              <li>Клацни <strong>правою кнопкою миші (ПКМ)</strong> по потрібній клітинці.</li>
+              <li>Обери <strong>Вставити</strong> (у Word) або одразу потрібний пункт (у Google Docs):
+                <ul>
+                  <li><code>Вставити рядок вище / нижче</code></li>
+                  <li><code>Вставити стовпець зліва / справа</code></li>
+                </ul>
+              </li>
+              <li>Зайвий рядок чи стовпець так само видаляється через <strong>ПКМ → Видалити рядок / стовпець</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Typing Rules p.111 -->
+      <div class="theory-panel card" id="t-typing">
+        <h3>⌨️ Правила грамотного набору тексту (с. 111)</h3>
+        <p>Коли заповнюєш клітинки таблиці, пам’ятай 5 головних правил цифрової культури:</p>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <span class="rule-badge ok">✅ Правильно</span>
+            <p class="mono-sample">Привіт, світе!</p>
+            <span class="rule-badge bad">❌ Помилка</span>
+            <p class="mono-sample">Привіт ,світе !</p>
+            <small>Кому, крапку, знак оклику ставимо <strong>одразу після слова</strong>, а пробіл — <strong>після знака</strong>.</small>
+          </div>
+          <div class="rule-card">
+            <span class="rule-badge ok">✅ Правильно</span>
+            <p class="mono-sample">Урок «Інформатика» (5 клас)</p>
+            <span class="rule-badge bad">❌ Помилка</span>
+            <p class="mono-sample">Урок « Інформатика » ( 5 клас )</p>
+            <small>Усередині лапок <code>«»</code> та дужок <code>()</code> пробіли <strong>не ставимо</strong>.</small>
+          </div>
+          <div class="rule-card">
+            <span class="rule-badge ok">✅ Правильно</span>
+            <p class="mono-sample">Таблиця — це зручно. Веб-сайт.</p>
+            <span class="rule-badge bad">❌ Помилка</span>
+            <p class="mono-sample">Таблиця—це зручно. Веб - сайт.</p>
+            <small>Біля <strong>тире</strong> (—) ставимо пробіли з обох боків, а біля <strong>дефісу</strong> (-) — ні.</small>
+          </div>
+          <div class="rule-card">
+            <span class="rule-badge ok">✅ Правильно</span>
+            <p class="mono-sample">Між словами 1 пробіл</p>
+            <span class="rule-badge bad">❌ Помилка</span>
+            <p class="mono-sample">Між    словами   багато</p>
+            <small>Між словами — лише <strong>один пробіл</strong>. <code>Enter</code> тиснемо лише для нового абзацу!</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-ghost" onclick="goToSection('sec-start')">← Назад</button>
+        <button class="btn btn-primary" onclick="goToSection('sec-lab')">
+          Далі: 🧪 Лабораторія таблиць →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE LAB (10 MIN) ==================== -->
+    <section id="sec-lab" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 3 • ІНТЕРАКТИВНА ЛАБОРАТОРІЯ</span>
+          <h2>🧪 Конструктор таблиць (Симулятор Word / Google Docs)</h2>
+        </div>
+        <div class="badge-xp" id="lab-xp-badge">+60 XP</div>
+      </div>
+
+      <div class="lab-challenges">
+        <div class="challenge-pill" id="ch-create">⬜ 1. Створи таблицю мін. 3×3 через сітку</div>
+        <div class="challenge-pill" id="ch-style">⬜ 2. Зафарбуй клітинку та зміни межі</div>
+        <div class="challenge-pill" id="ch-edit">⬜ 3. Додай рядок або стовпець кнопкою</div>
+      </div>
+
+      <div class="lab-layout">
+        <!-- Left controls -->
+        <aside class="card lab-sidebar">
+          <div class="lab-group">
+            <h4>1. Сітка створення таблиці</h4>
+            <p class="muted-sm">Наведи курсор і клікни, щоб обрати розмір:</p>
+            <div class="grid-picker" id="grid-picker" aria-label="Сітка вибору розміру таблиці"></div>
+            <div class="grid-picker-label" id="grid-picker-label">Обери розмір (напр. 3 × 4)</div>
+          </div>
+
+          <div class="lab-group">
+            <h4>2. Заливка виділеної клітинки</h4>
+            <div class="color-swatches" id="fill-swatches">
+              <button class="swatch" data-fill="#ffffff" style="background:#ffffff" title="Білий (без заливки)"></button>
+              <button class="swatch" data-fill="#e0e7ff" style="background:#e0e7ff" title="Світло-індиго"></button>
+              <button class="swatch" data-fill="#d1fae5" style="background:#d1fae5" title="М’ятний"></button>
+              <button class="swatch" data-fill="#fef3c7" style="background:#fef3c7" title="Сонячний"></button>
+              <button class="swatch" data-fill="#ffe4e6" style="background:#ffe4e6" title="Рожевий"></button>
+              <button class="swatch" data-fill="#4f46e5" style="background:#4f46e5" title="Темний заголовок"></button>
+            </div>
+            <button class="btn btn-sm btn-ghost full-w" id="btn-fill-header">🎨 Зафарбувати весь 1-й рядок</button>
+          </div>
+
+          <div class="lab-group">
+            <h4>3. Межі таблиці</h4>
+            <div class="inline-controls">
+              <select id="border-width" class="select-input" aria-label="Товщина меж">
+                <option value="1px">Тонкі (1 px)</option>
+                <option value="2px" selected>Середні (2 px)</option>
+                <option value="3px">Товсті (3 px)</option>
+              </select>
+              <select id="border-color" class="select-input" aria-label="Колір меж">
+                <option value="#94a3b8">Сірі</option>
+                <option value="#4f46e5">Сині (Індиго)</option>
+                <option value="#10b981">Смарагдові</option>
+                <option value="#f59e0b">Помаранчеві</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lab-group">
+            <h4>4. Редагування структури</h4>
+            <div class="struct-btns">
+              <button class="btn btn-sm btn-ghost" id="btn-add-row">➕ Рядок</button>
+              <button class="btn btn-sm btn-ghost" id="btn-add-col">➕ Стовпець</button>
+              <button class="btn btn-sm btn-ghost" id="btn-del-row">➖ Рядок</button>
+              <button class="btn btn-sm btn-ghost" id="btn-del-col">➖ Стовпець</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right live canvas -->
+        <div class="card lab-stage">
+          <div class="stage-toolbar">
+            <span class="stage-status" id="stage-status">Таблиця: <strong>3 стовпці × 3 рядки</strong></span>
+            <button class="btn btn-sm btn-ghost" id="btn-fill-demo">✨ Заповнити прикладом</button>
+          </div>
+          <p class="muted-sm">Клікни на будь-яку клітинку, щоб виділити її для заливки або надрукувати текст!</p>
+          <div class="table-canvas-wrap" id="table-canvas-wrap"></div>
+          <div id="lab-feedback" class="feedback-banner hidden"></div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-ghost" onclick="goToSection('sec-theory')">← Назад до теорії</button>
+        <button class="btn btn-primary" onclick="goToSection('sec-practice')">
+          Далі: 💻 Практикум →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PRACTICE (15 MIN) ==================== -->
+    <section id="sec-practice" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 4 • ПРАКТИЧНА РОБОТА (15 ХВ)</span>
+          <h2>💻 Місія: «Мій ідеальний тиждень» у Google Документах / Word</h2>
+        </div>
+        <div class="badge-xp" id="practice-xp-badge">+50 XP</div>
+      </div>
+
+      <div class="card practice-hero">
+        <div class="two-col">
+          <div>
+            <h3>🎯 Що створюємо?</h3>
+            <p>
+              Відкрий <strong>Google Документи</strong> (у Google Classroom) або <strong>Microsoft Word</strong> та створи охайну, кольорову таблицю
+              <strong>«Мій топ-4 справ / розклад тижня»</strong>.
+            </p>
+            <div class="phase-split">
+              <div class="phase-box">
+                <strong>👨‍🏫 5 хв — Разом з учителем</strong>
+                <p>Вставляємо таблицю <code>4 × 4</code>, підписуємо заголовки та фарбуємо перший рядок.</p>
+              </div>
+              <div class="phase-box">
+                <strong>🚀 10 хв — Самостійно</strong>
+                <p>Заповнюємо дані, додаємо ще 1 рядок через ПКМ, налаштовуємо межі й перевіряємо правила набору (с. 111).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sample-preview-box">
+            <div class="sample-label">Зразок готової таблиці</div>
+            <table class="mini-demo-table">
+              <thead>
+                <tr>
+                  <th>День</th>
+                  <th>Головна справа</th>
+                  <th>Час</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Пн</td>
+                  <td>Уроки та гурток</td>
+                  <td>16:00</td>
+                  <td>⭐</td>
+                </tr>
+                <tr>
+                  <td>Вт</td>
+                  <td>Прогулянка з друзями</td>
+                  <td>17:30</td>
+                  <td>🚀</td>
+                </tr>
+                <tr>
+                  <td>Ср</td>
+                  <td>Гра в Minecraft / Roblox</td>
+                  <td>18:00</td>
+                  <td>🎮</td>
+                </tr>
+                <tr>
+                  <td>Чт</td>
+                  <td>Читання книги</td>
+                  <td>19:00</td>
+                  <td>📚</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>✅ Покроковий чекліст (відмічай виконані кроки!)</h3>
+        <div class="checklist" id="practice-checklist">
+          <label class="check-item">
+            <input type="checkbox" data-step="1" />
+            <span><strong>Крок 1.</strong> Напиши заголовок документа: <em>«Мій ідеальний тиждень — [Твоє ім’я]»</em> (по центру, напівжирний).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="2" />
+            <span><strong>Крок 2.</strong> Створи таблицю розміром <strong>4 стовпці × 4 рядки</strong>: меню <code>Вставити → Таблиця</code> (Word: <code>Вставлення → Таблиця</code>).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="3" />
+            <span><strong>Крок 3.</strong> Заповни перший рядок заголовками (<em>День, Головна справа, Час, Статус</em>) та додай дані у наступні 3 рядки. Перевір пробіли та розділові знаки (с. 111)!</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="4" />
+            <span><strong>Крок 4.</strong> Додай ще <strong>1 рядок знизу</strong> (ПКМ по нижній клітинці → <code>Вставити рядок нижче</code>) і заповни 4-й день.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="5" />
+            <span><strong>Крок 5.</strong> Оформи таблицю: виділи перший рядок і зроби <strong>заливку кольором</strong>, а також зміни <strong>колір або товщину меж</strong> таблиці.</span>
+          </label>
+        </div>
+        <div id="practice-feedback" class="feedback-banner hidden"></div>
+
+        <div class="tip-box" style="margin-top: 16px;">
+          📱 <strong>Працюєш із телефона чи планшета?</strong> У додатку Google Документи натисни кнопку <strong>+</strong> вгорі → <strong>Таблиця</strong> → задай 4 стовпці та 5 рядків. Заливку клітинки шукай через іконку <strong>A</strong> (форматування) → вкладка <em>Клітинка → Колір заповнення</em>.
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-ghost" onclick="goToSection('sec-lab')">← Назад до лабораторії</button>
+        <button class="btn btn-primary" onclick="goToSection('sec-quiz')">
+          Далі: 🏆 Фінал і ДЗ →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. QUIZ & HOMEWORK (5 MIN) ==================== -->
+    <section id="sec-quiz" class="module-section">
+      <div class="section-header">
+        <div>
+          <span class="step-badge">КРОК 5 • БЛІЦ-ФІНАЛ І ДОМАШНЄ ЗАВДАННЯ</span>
+          <h2>🏆 Перевір себе та забери фінальні XP!</h2>
+        </div>
+        <div class="badge-xp" id="quiz-xp-badge">+60 XP</div>
+      </div>
+
+      <div class="card">
+        <div id="quiz-container" class="quiz-list"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary btn-lg" id="btn-check-quiz">🎉 Перевірити відповіді</button>
+        </div>
+        <div id="quiz-result" class="feedback-banner hidden"></div>
+      </div>
+
+      <div class="two-col" style="margin-top: 20px;">
+        <div class="card">
+          <h3>🚦 Рефлексія «Світлофор»</h3>
+          <p class="muted-sm">Обери сигнал, як ти почуваєшся після сьогоднішнього уроку (і напиши відповідний смайл у чат Meet!):</p>
+          <div class="traffic-grid" id="traffic-grid">
+            <button class="traffic-btn" data-mood="green">
+              <span>🟢</span>
+              <strong>Усе супер!</strong>
+              <small>Вмію створювати й оформлювати таблиці</small>
+            </button>
+            <button class="traffic-btn" data-mood="yellow">
+              <span>🟡</span>
+              <strong>Майже все зрозуміло</strong>
+              <small>Треба ще трохи потренуватись</small>
+            </button>
+            <button class="traffic-btn" data-mood="red">
+              <span>🔴</span>
+              <strong>Було складно</strong>
+              <small>Потрібна підказка вчителя</small>
+            </button>
+          </div>
+          <div id="traffic-feedback" class="feedback-banner hidden"></div>
+        </div>
+
+        <div class="card hw-card">
+          <h3>📘 Домашнє завдання</h3>
+          <div class="hw-main">
+            <strong>Опрацювати підручник: с. 97–100, 111</strong>
+          </div>
+          <ul class="clean-list">
+            <li>📖 Повторити, як створити таблицю, змінити заливку й межі та додати рядок/стовпець (с. 97–100).</li>
+            <li>⌨️ Пригадати правила набору тексту перед друком (с. 111).</li>
+            <li>💻 Завершити і здати свою таблицю «Мій ідеальний тиждень» у Google Classroom (якщо не встиг на уроці).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
